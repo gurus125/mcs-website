@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-surface-100 font-sans text-[15px] font-medium leading-6 text-ink antialiased; }
+  :focus-visible { outline: 3px solid #087EAA; outline-offset: 2px; border-radius: 6px; }
+  .on-dark :focus-visible { outline-color: #F4A340; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-4 sm:px-6; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.6px] text-ocean-600; }
+  .on-dark .eyebrow { @apply text-accent-500; }
+  .btn { @apply inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 border-transparent px-5 text-[15px] font-bold leading-none transition active:translate-y-px; }
+  .btn-primary { @apply bg-ocean-500 text-white hover:bg-ocean-600 hover:shadow-md; }
+  .btn-accent { @apply bg-accent-500 text-navy-900 hover:bg-accent-600 hover:shadow-md; }
+  .btn-outline { @apply border-ocean-500 bg-white text-ocean-600 hover:bg-ocean-50; }
+  .btn-ghost { @apply bg-transparent text-navy-900 hover:bg-ocean-50; }
+  .btn-onnavy { @apply border-white/55 bg-transparent text-white hover:bg-white/10; }
+  .btn-lg { @apply h-14 px-7 text-base; }
+  .btn-sm { @apply h-[38px] rounded-[10px] px-3.5 text-sm; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold leading-4; }
+  .card { @apply overflow-hidden rounded-lg border border-line bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md hover:border-ocean-100; }
+}

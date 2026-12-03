@@ -1,0 +1,21 @@
+import type { Metadata } from 'next';
+import { eq, count } from 'drizzle-orm';
+import { db, schema } from '@/db';
+import { requireUser } from '@/lib/auth';
+import { logout } from '../login/actions';
+import { Sidebar } from './Sidebar';
+
+export const metadata: Metadata = { title: 'Admin · Marine Consultancy Services', robots: { index: false } };
+export const dynamic = 'force-dynamic';
+
+export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  const user = await requireUser();
+  const [{ n }] = await db.select({ n: count() }).from(schema.enquiries).where(eq(schema.enquiries.status, 'NEW'));
+  const [{ r }] = await db.select({ r: count() }).from(schema.reviews).where(eq(schema.reviews.status, 'PENDING'));
+  return (
+    <div className="min-h-screen bg-surface-100 lg:flex">
+      <Sidebar user={user} newCount={n} pendingReviews={r} logout={logout} />
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8"><div className="mx-auto max-w-[1100px]">{children}</div></main>
+    </div>
+  );
+}

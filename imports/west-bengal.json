@@ -1,0 +1,2721 @@
+{
+ "about": "DG Shipping approved maritime training institutes in West Bengal and their approved courses. Reviewed in the MCS 'West Bengal Institutes' sheet.",
+ "checkedAt": "2026-11-19",
+ "accreditation": "DG Shipping approved course",
+ "fixes": [
+  {
+   "mtiNumber": "301002",
+   "field": "website",
+   "ifCurrently": "www.seacommarinecollege.org",
+   "setTo": null,
+   "why": "Domain redirects to an unrelated site (checked 19 Nov 2026)"
+  },
+  {
+   "mtiNumber": "301003",
+   "field": "website",
+   "ifCurrently": "www.seacommarinecollege.org",
+   "setTo": null,
+   "why": "Domain redirects to an unrelated site (checked 19 Nov 2026)"
+  },
+  {
+   "mtiNumber": "303013",
+   "field": "phone",
+   "ifCurrently": null,
+   "setTo": "+91 92962 06661, +91 92962 06660, +91 90070 79816",
+   "why": "Phone numbers from mmatrust.com (19 Nov 2026)"
+  },
+  {
+   "mtiNumber": "303013",
+   "field": "sourceNote",
+   "ifCurrently": "DG Shipping approved-course records",
+   "setTo": "DG Shipping approved-course records and the institute's website (mmatrust.com)",
+   "why": "Contact details confirmed on mmatrust.com"
+  }
+ ],
+ "courses": [
+  {
+   "slug": "advanced-training-for-chemical-tanker-cargo-operations",
+   "title": "Advanced Training for Chemical Tanker Cargo Operations",
+   "code": "CHEMCO",
+   "category": "Tanker & gas",
+   "duration": "10 days",
+   "summary": "STCW advanced training for chemical tanker cargo operations",
+   "featured": false
+  },
+  {
+   "slug": "advanced-training-for-liquefied-gas-tanker-cargo-operations",
+   "title": "Advanced Training for Liquefied Gas Tanker Cargo Operations",
+   "code": "GASCO",
+   "category": "Tanker & gas",
+   "duration": "10 days",
+   "summary": "STCW advanced training for liquefied gas tanker cargo operations",
+   "featured": false
+  },
+  {
+   "slug": "advanced-training-for-oil-tanker-cargo-operations",
+   "title": "Advanced Training for Oil Tanker Cargo Operations",
+   "code": "TASCO",
+   "category": "Tanker & gas",
+   "duration": "10 days",
+   "summary": "STCW advanced training for oil tanker cargo operations",
+   "featured": false
+  },
+  {
+   "slug": "advanced-training-for-ships-using-igf-code-fuels",
+   "title": "Advanced Training for Ships using IGF Code Fuels",
+   "code": "IGF Adv",
+   "category": "Tanker & gas",
+   "duration": "5 days",
+   "summary": "Advanced training for ships using gases or low-flashpoint fuels (IGF Code)",
+   "featured": false
+  },
+  {
+   "slug": "advanced-training-in-fire-fighting",
+   "title": "Advanced Training in Fire Fighting",
+   "code": "AFF",
+   "category": "STCW advanced safety",
+   "duration": "4 days",
+   "summary": "STCW advanced fire fighting for officers and fire team leaders",
+   "featured": false
+  },
+  {
+   "slug": "assessment-examination-and-certification-of-seafarers",
+   "title": "Assessment, Examination and Certification of Seafarers",
+   "code": "AECS",
+   "category": "Trainers & assessors",
+   "duration": "10 days",
+   "summary": "Course on assessment, examination and certification of seafarers",
+   "featured": false
+  },
+  {
+   "slug": "augmentation-of-fpff-practical-tanker-fire-fighting",
+   "title": "Augmentation of FPFF (Practical Tanker Fire Fighting)",
+   "code": "Aug FPFF",
+   "category": "Tanker & gas",
+   "duration": "1 day",
+   "summary": "Practical tanker fire fighting, taken with tanker basic training",
+   "featured": false
+  },
+  {
+   "slug": "automatic-radar-plotting-aids",
+   "title": "Automatic Radar Plotting Aids",
+   "code": "ARPA",
+   "category": "Simulator & navigation",
+   "duration": "5 days",
+   "summary": "Automatic radar plotting aids course for deck officers",
+   "featured": false
+  },
+  {
+   "slug": "b-sc-nautical-science",
+   "title": "B.Sc Nautical Science",
+   "code": "BSc-NS",
+   "category": "Pre-sea degree & diploma",
+   "duration": "3 years",
+   "summary": "Three-year degree in nautical science for deck cadets",
+   "featured": false
+  },
+  {
+   "slug": "be-b-tech-marine-engineering",
+   "title": "BE / B.Tech Marine Engineering",
+   "code": "BE-ME",
+   "category": "Pre-sea degree & diploma",
+   "duration": "4 years",
+   "summary": "Four-year degree in marine engineering for engine cadets",
+   "featured": false
+  },
+  {
+   "slug": "basic-safety-training",
+   "title": "Basic Safety Training",
+   "code": "BST",
+   "category": "STCW basic safety",
+   "duration": "11 days",
+   "summary": "Mandatory STCW basic safety training: PST, FPFF, EFA and PSSR together",
+   "featured": true
+  },
+  {
+   "slug": "basic-training-for-liquefied-gas-tanker-cargo-operations",
+   "title": "Basic Training for Liquefied Gas Tanker Cargo Operations",
+   "code": "LGTCO",
+   "category": "Tanker & gas",
+   "duration": "5 days",
+   "summary": "STCW basic training for liquefied gas tanker cargo operations",
+   "featured": false
+  },
+  {
+   "slug": "basic-training-for-oil-and-chemical-tanker-cargo-operations",
+   "title": "Basic Training for Oil and Chemical Tanker Cargo Operations",
+   "code": "OCTCO",
+   "category": "Tanker & gas",
+   "duration": "6 days",
+   "summary": "STCW basic training for oil and chemical tanker cargo operations",
+   "featured": false
+  },
+  {
+   "slug": "basic-training-for-ships-using-igf-code-fuels",
+   "title": "Basic Training for Ships using IGF Code Fuels",
+   "code": "IGF Basic",
+   "category": "Tanker & gas",
+   "duration": "4 days",
+   "summary": "Basic training for ships using gases or low-flashpoint fuels (IGF Code)",
+   "featured": false
+  },
+  {
+   "slug": "bridging-course-for-electrical-officers-to-eto",
+   "title": "Bridging Course for Electrical Officers to ETO",
+   "code": "ETO Bridging",
+   "category": "Competency (CoC) preparation",
+   "duration": "16 days",
+   "summary": "Bridging course for electrical officers moving to the ETO certificate",
+   "featured": false
+  },
+  {
+   "slug": "certificate-course-in-maritime-catering",
+   "title": "Certificate Course in Maritime Catering",
+   "code": "CCMC",
+   "category": "Pre-sea ratings & catering",
+   "duration": "6 months",
+   "summary": "Pre-sea maritime catering course for ship's cooks and stewards",
+   "featured": false
+  },
+  {
+   "slug": "chief-mate-fg-phase-i",
+   "title": "Chief Mate (FG) Phase I",
+   "code": "C/M Ph-I",
+   "category": "Competency (CoC) preparation",
+   "duration": "3 months",
+   "summary": "Chief Mate (foreign-going) competency course, phase I",
+   "featured": false
+  },
+  {
+   "slug": "chief-mate-fg-phase-ii",
+   "title": "Chief Mate (FG) Phase II",
+   "code": "C/M Ph-II",
+   "category": "Competency (CoC) preparation",
+   "duration": "3 months",
+   "summary": "Chief Mate (foreign-going) competency course, phase II",
+   "featured": false
+  },
+  {
+   "slug": "company-security-officer",
+   "title": "Company Security Officer",
+   "code": "CSO",
+   "category": "Ship security",
+   "duration": "3 days",
+   "summary": "Company security officer course",
+   "featured": false
+  },
+  {
+   "slug": "crisis-management-and-human-behaviour",
+   "title": "Crisis Management and Human Behaviour",
+   "code": "CMHB",
+   "category": "Passenger ship",
+   "duration": "1 week",
+   "summary": "Crisis management and human behaviour for passenger ship officers and crew",
+   "featured": false
+  },
+  {
+   "slug": "crowd-management-passenger-safety-and-safety-training",
+   "title": "Crowd Management, Passenger Safety and Safety Training",
+   "code": "CMPS",
+   "category": "Passenger ship",
+   "duration": "3 days",
+   "summary": "Crowd management, passenger safety and safety training for passenger ship crew",
+   "featured": false
+  },
+  {
+   "slug": "diesel-engine-combustion-gas-simulator",
+   "title": "Diesel Engine Combustion Gas Simulator",
+   "code": "DECGS",
+   "category": "Simulator & engineering",
+   "duration": "3 days",
+   "summary": "Diesel engine combustion gas monitor simulator course for engineers",
+   "featured": false
+  },
+  {
+   "slug": "diploma-in-nautical-science",
+   "title": "Diploma in Nautical Science",
+   "code": "DNS",
+   "category": "Pre-sea degree & diploma",
+   "duration": "1 year",
+   "summary": "One-year pre-sea diploma for deck cadets, followed by sea training",
+   "featured": true
+  },
+  {
+   "slug": "electro-technical-officer-course",
+   "title": "Electro Technical Officer Course",
+   "code": "ETO",
+   "category": "Pre-sea degree & diploma",
+   "duration": "4 months",
+   "summary": "Pre-sea course for electro-technical officers",
+   "featured": false
+  },
+  {
+   "slug": "electronic-chart-display-and-information-systems",
+   "title": "Electronic Chart Display and Information Systems",
+   "code": "ECDIS",
+   "category": "Simulator & navigation",
+   "duration": "5 days",
+   "summary": "Electronic chart display and information systems course for deck officers",
+   "featured": true
+  },
+  {
+   "slug": "elementary-first-aid",
+   "title": "Elementary First Aid",
+   "code": "EFA",
+   "category": "STCW basic safety",
+   "duration": "2 days",
+   "summary": "STCW elementary first aid for seafarers",
+   "featured": false
+  },
+  {
+   "slug": "engine-room-simulator-management-level",
+   "title": "Engine Room Simulator, Management Level",
+   "code": "ERS-M",
+   "category": "Simulator & engineering",
+   "duration": "5 days",
+   "summary": "Engine room simulator course, management level",
+   "featured": false
+  },
+  {
+   "slug": "engine-room-simulator-operational-level",
+   "title": "Engine Room Simulator, Operational Level",
+   "code": "ERS-O",
+   "category": "Simulator & engineering",
+   "duration": "3 days",
+   "summary": "Engine room simulator course, operational level",
+   "featured": false
+  },
+  {
+   "slug": "fire-prevention-and-fire-fighting",
+   "title": "Fire Prevention and Fire Fighting",
+   "code": "FPFF",
+   "category": "STCW basic safety",
+   "duration": "3 days",
+   "summary": "STCW fire prevention and basic fire fighting on board",
+   "featured": false
+  },
+  {
+   "slug": "general-operator-s-certificate-for-gmdss",
+   "title": "General Operator's Certificate for GMDSS",
+   "code": "GMDSS GOC",
+   "category": "GMDSS & radio",
+   "duration": "12 days",
+   "summary": "General Operator's Certificate course for GMDSS radio communication",
+   "featured": false
+  },
+  {
+   "slug": "general-purpose-rating",
+   "title": "General Purpose Rating",
+   "code": "GP Rating",
+   "category": "Pre-sea ratings & catering",
+   "duration": "6 months",
+   "summary": "Six-month pre-sea course for deck and engine ratings",
+   "featured": true
+  },
+  {
+   "slug": "graduate-marine-engineering",
+   "title": "Graduate Marine Engineering",
+   "code": "GME",
+   "category": "Pre-sea degree & diploma",
+   "duration": "1 year",
+   "summary": "One-year pre-sea marine engineering course for mechanical engineering graduates",
+   "featured": false
+  },
+  {
+   "slug": "high-voltage-safety-and-switchgear-management-level",
+   "title": "High Voltage Safety and Switchgear, Management Level",
+   "code": "HV-M",
+   "category": "Simulator & engineering",
+   "duration": "5 days",
+   "summary": "High voltage safety and switchgear course, management level",
+   "featured": false
+  },
+  {
+   "slug": "high-voltage-safety-and-switchgear-operational-level",
+   "title": "High Voltage Safety and Switchgear, Operational Level",
+   "code": "HV-O",
+   "category": "Simulator & engineering",
+   "duration": "1 day",
+   "summary": "High voltage safety and switchgear course, operational level",
+   "featured": false
+  },
+  {
+   "slug": "liquid-cargo-handling-simulator-oil-management-level",
+   "title": "Liquid Cargo Handling Simulator, Oil, Management Level",
+   "code": "LCHS Oil-M",
+   "category": "Simulator & navigation",
+   "duration": "5 days",
+   "summary": "Liquid cargo handling simulator course for oil tankers, management level",
+   "featured": false
+  },
+  {
+   "slug": "meo-class-i",
+   "title": "MEO Class I",
+   "code": "MEO Cl-I",
+   "category": "Competency (CoC) preparation",
+   "duration": "2 months",
+   "summary": "Preparatory course for the Marine Engineer Officer Class I certificate",
+   "featured": false
+  },
+  {
+   "slug": "meo-class-ii",
+   "title": "MEO Class II",
+   "code": "MEO Cl-II",
+   "category": "Competency (CoC) preparation",
+   "duration": "4 months",
+   "summary": "Preparatory course for the Marine Engineer Officer Class II certificate",
+   "featured": true
+  },
+  {
+   "slug": "meo-class-iv",
+   "title": "MEO Class IV",
+   "code": "MEO Cl-IV",
+   "category": "Competency (CoC) preparation",
+   "duration": "3 months",
+   "summary": "Preparatory course for the Marine Engineer Officer Class IV certificate",
+   "featured": false
+  },
+  {
+   "slug": "master-fg-advanced-shipboard-management",
+   "title": "Master (FG) Advanced Shipboard Management",
+   "code": "Master ASM",
+   "category": "Competency (CoC) preparation",
+   "duration": "1 month",
+   "summary": "Advanced shipboard management course for the Master (foreign-going) certificate",
+   "featured": false
+  },
+  {
+   "slug": "medical-care",
+   "title": "Medical Care",
+   "code": "MC",
+   "category": "STCW advanced safety",
+   "duration": "10 days",
+   "summary": "STCW medical care for officers in charge of medical care on board",
+   "featured": false
+  },
+  {
+   "slug": "medical-first-aid",
+   "title": "Medical First Aid",
+   "code": "MFA",
+   "category": "STCW advanced safety",
+   "duration": "4 days",
+   "summary": "STCW medical first aid for officers designated to give first aid on board",
+   "featured": false
+  },
+  {
+   "slug": "navigational-watchkeeping-officer-ncv",
+   "title": "Navigational Watchkeeping Officer (NCV)",
+   "code": "NWKO NCV",
+   "category": "Competency (CoC) preparation",
+   "duration": "4 months",
+   "summary": "Competency course for navigational watchkeeping officers on near-coastal vessels",
+   "featured": false
+  },
+  {
+   "slug": "orientation-course-for-catering-personnel",
+   "title": "Orientation Course for Catering Personnel",
+   "code": "OCCP",
+   "category": "Pre-sea ratings & catering",
+   "duration": "12 days",
+   "summary": "Orientation course for catering staff joining ships",
+   "featured": false
+  },
+  {
+   "slug": "personal-safety-and-social-responsibilities",
+   "title": "Personal Safety and Social Responsibilities",
+   "code": "PSSR",
+   "category": "STCW basic safety",
+   "duration": "3 days",
+   "summary": "STCW personal safety and social responsibilities on board",
+   "featured": false
+  },
+  {
+   "slug": "personal-survival-techniques",
+   "title": "Personal Survival Techniques",
+   "code": "PST",
+   "category": "STCW basic safety",
+   "duration": "3 days",
+   "summary": "STCW personal survival techniques: abandoning ship, life rafts and survival at sea",
+   "featured": false
+  },
+  {
+   "slug": "proficiency-in-survival-craft-and-rescue-boats",
+   "title": "Proficiency in Survival Craft and Rescue Boats",
+   "code": "PSCRB",
+   "category": "STCW advanced safety",
+   "duration": "5 days",
+   "summary": "STCW proficiency in survival craft and rescue boats (other than fast rescue boats)",
+   "featured": false
+  },
+  {
+   "slug": "radar-observer-simulator",
+   "title": "Radar Observer Simulator",
+   "code": "ROSC",
+   "category": "Simulator & navigation",
+   "duration": "10 days",
+   "summary": "Radar observer simulator course for deck officers",
+   "featured": false
+  },
+  {
+   "slug": "radar-and-navigation-simulator",
+   "title": "Radar and Navigation Simulator",
+   "code": "RANSCO",
+   "category": "Simulator & navigation",
+   "duration": "6 days",
+   "summary": "Radar and navigation simulator course for deck officers",
+   "featured": false
+  },
+  {
+   "slug": "refresher-training-in-advanced-fire-fighting",
+   "title": "Refresher Training in Advanced Fire Fighting",
+   "code": "AFF Ref",
+   "category": "Refresher & revalidation",
+   "duration": "4 hours",
+   "summary": "Refresher training in advanced fire fighting",
+   "featured": false
+  },
+  {
+   "slug": "refresher-training-in-fpff",
+   "title": "Refresher Training in FPFF",
+   "code": "FPFF Ref",
+   "category": "Refresher & revalidation",
+   "duration": "3 hours",
+   "summary": "Refresher training in fire prevention and fire fighting",
+   "featured": false
+  },
+  {
+   "slug": "refresher-training-in-medical-care",
+   "title": "Refresher Training in Medical Care",
+   "code": "MC Ref",
+   "category": "Refresher & revalidation",
+   "duration": "6 hours",
+   "summary": "Refresher training in medical care",
+   "featured": false
+  },
+  {
+   "slug": "refresher-training-in-medical-first-aid",
+   "title": "Refresher Training in Medical First Aid",
+   "code": "MFA Ref",
+   "category": "Refresher & revalidation",
+   "duration": "3 hours",
+   "summary": "Refresher training in medical first aid",
+   "featured": false
+  },
+  {
+   "slug": "refresher-training-in-pscrb",
+   "title": "Refresher Training in PSCRB",
+   "code": "PSCRB Ref",
+   "category": "Refresher & revalidation",
+   "duration": "4.5 hours",
+   "summary": "Refresher training in survival craft and rescue boats",
+   "featured": false
+  },
+  {
+   "slug": "refresher-training-in-pst",
+   "title": "Refresher Training in PST",
+   "code": "PST Ref",
+   "category": "Refresher & revalidation",
+   "duration": "2 hours",
+   "summary": "Refresher training in personal survival techniques",
+   "featured": false
+  },
+  {
+   "slug": "refresher-and-updating-training-for-engineers",
+   "title": "Refresher and Updating Training for Engineers",
+   "code": "RUTE",
+   "category": "Refresher & revalidation",
+   "duration": "3 days",
+   "summary": "Refresher and updating training for engineer officers revalidating their certificate",
+   "featured": false
+  },
+  {
+   "slug": "refresher-and-updating-training-for-engineers-management-level",
+   "title": "Refresher and Updating Training for Engineers, Management Level",
+   "code": "RUTE-M",
+   "category": "Refresher & revalidation",
+   "duration": "11 days",
+   "summary": "Refresher and updating training for engineer officers, management level",
+   "featured": false
+  },
+  {
+   "slug": "refresher-and-updating-training-for-engineers-operational-level",
+   "title": "Refresher and Updating Training for Engineers, Operational Level",
+   "code": "RUTE-O",
+   "category": "Refresher & revalidation",
+   "duration": "6 days",
+   "summary": "Refresher and updating training for engineer officers, operational level",
+   "featured": false
+  },
+  {
+   "slug": "refresher-and-updating-training-for-masters-and-deck-officers-management-level",
+   "title": "Refresher and Updating Training for Masters and Deck Officers, Management Level",
+   "code": "RUTMDO-M",
+   "category": "Refresher & revalidation",
+   "duration": "11 days",
+   "summary": "Refresher and updating training for masters and deck officers, management level",
+   "featured": false
+  },
+  {
+   "slug": "refresher-and-updating-training-for-nautical-officers",
+   "title": "Refresher and Updating Training for Nautical Officers",
+   "code": "RUTNO",
+   "category": "Refresher & revalidation",
+   "duration": "5 days",
+   "summary": "Refresher and updating training for nautical officers",
+   "featured": false
+  },
+  {
+   "slug": "revalidation-training-for-masters-and-deck-officers",
+   "title": "Revalidation Training for Masters and Deck Officers",
+   "code": "Reval Deck",
+   "category": "Refresher & revalidation",
+   "duration": "4 days",
+   "summary": "Revalidation training for masters and deck officers",
+   "featured": false
+  },
+  {
+   "slug": "second-mate-fg-competency-course",
+   "title": "Second Mate (FG) Competency Course",
+   "code": "2/M FG",
+   "category": "Competency (CoC) preparation",
+   "duration": "4 months",
+   "summary": "Competency course for the Second Mate (foreign-going) certificate",
+   "featured": true
+  },
+  {
+   "slug": "second-mate-fg-foundation-course",
+   "title": "Second Mate (FG) Foundation Course",
+   "code": "2/M Foundation",
+   "category": "Competency (CoC) preparation",
+   "duration": "2 months",
+   "summary": "Foundation course before the Second Mate (foreign-going) competency course",
+   "featured": false
+  },
+  {
+   "slug": "security-training-for-seafarers-with-designated-security-duties",
+   "title": "Security Training for Seafarers with Designated Security Duties",
+   "code": "STSDSD",
+   "category": "Ship security",
+   "duration": "2 days",
+   "summary": "Security training for seafarers with designated security duties",
+   "featured": false
+  },
+  {
+   "slug": "ship-manoeuvring-simulator",
+   "title": "Ship Manoeuvring Simulator",
+   "code": "SMS",
+   "category": "Simulator & navigation",
+   "duration": "5 days",
+   "summary": "Ship manoeuvring simulator course for deck officers",
+   "featured": false
+  },
+  {
+   "slug": "ship-security-officer",
+   "title": "Ship Security Officer",
+   "code": "SSO",
+   "category": "Ship security",
+   "duration": "2 days",
+   "summary": "Ship security officer course",
+   "featured": false
+  },
+  {
+   "slug": "ship-s-cook",
+   "title": "Ship's Cook",
+   "code": "Cook",
+   "category": "Pre-sea ratings & catering",
+   "duration": "2 weeks",
+   "summary": "Ship's cook certification course",
+   "featured": false
+  },
+  {
+   "slug": "tanker-familiarisation-chemical",
+   "title": "Tanker Familiarisation, Chemical",
+   "code": "TF Chem",
+   "category": "Tanker & gas",
+   "duration": "5 days",
+   "summary": "Chemical tanker familiarisation course",
+   "featured": false
+  },
+  {
+   "slug": "tanker-familiarisation-oil",
+   "title": "Tanker Familiarisation, Oil",
+   "code": "TF Oil",
+   "category": "Tanker & gas",
+   "duration": "5 days",
+   "summary": "Oil tanker familiarisation course",
+   "featured": false
+  },
+  {
+   "slug": "train-the-simulator-trainer-and-assessor",
+   "title": "Train the Simulator Trainer and Assessor",
+   "code": "TSTA",
+   "category": "Trainers & assessors",
+   "duration": "5 days",
+   "summary": "Course for simulator trainers and assessors",
+   "featured": false
+  },
+  {
+   "slug": "vertical-integration-course-for-trainers",
+   "title": "Vertical Integration Course for Trainers",
+   "code": "VICT",
+   "category": "Trainers & assessors",
+   "duration": "10 days",
+   "summary": "Vertical integration course for maritime trainers",
+   "featured": false
+  }
+ ],
+ "institutes": [
+  {
+   "mtiNumber": "301001",
+   "name": "IMU, Kolkata Campus",
+   "shortName": "IMU",
+   "color": "#066A90",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "P-19, Taratala Road, Kolkata 700088",
+   "phone": null,
+   "email": "director.kolkata@imu.ac.in",
+   "website": "www.merical.ac.in",
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "be-b-tech-marine-engineering",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "diploma-in-nautical-science",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "diesel-engine-combustion-gas-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "company-security-officer",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-security-officer",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "301002",
+   "name": "Seacom Marine College",
+   "shortName": "SC",
+   "color": "#1D3F63",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "11 & 3C Kendua Main Road, Baishnabghata, Kolkata 700084",
+   "phone": null,
+   "email": "baishali@seacomgroups.com",
+   "website": null,
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-care",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-fpff",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pst",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "automatic-radar-plotting-aids",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-observer-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-and-navigation-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "general-operator-s-certificate-for-gmdss",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "vertical-integration-course-for-trainers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "301003",
+   "name": "Seacom Marine College, Howrah",
+   "shortName": "SC",
+   "color": "#8C2F39",
+   "city": "Howrah",
+   "district": "Howrah",
+   "state": "West Bengal",
+   "address": "Jaladhulagori, Andul-Mouri, PS Sankrail, Howrah, West Bengal 711302",
+   "phone": null,
+   "email": "baishali@seacomgroups.com",
+   "website": null,
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "b-sc-nautical-science",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "be-b-tech-marine-engineering",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "certificate-course-in-maritime-catering",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "electro-technical-officer-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "general-purpose-rating",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "bridging-course-for-electrical-officers-to-eto",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "chief-mate-fg-phase-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "chief-mate-fg-phase-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "navigational-watchkeeping-officer-ncv",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "second-mate-fg-competency-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-in-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "augmentation-of-fpff-practical-tanker-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-oil-and-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "electronic-chart-display-and-information-systems",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-security-officer",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "302005",
+   "name": "Maritime Academy of India",
+   "shortName": "MA",
+   "color": "#2E6B4F",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "Nabik Griha, Diamond Harbour Road, PO Sahapur, Kolkata 700038",
+   "phone": null,
+   "email": "mai.kolkata2015@gmail.com",
+   "website": null,
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "general-purpose-rating",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "302006",
+   "name": "Maritime Education Training and Research Institute",
+   "shortName": "ME",
+   "color": "#6B4C9A",
+   "city": "Falta",
+   "district": "South 24 Parganas",
+   "state": "West Bengal",
+   "address": "Falta Industrial Growth Center, Sector IV, Falta, South 24 Parganas (city office: Abhishek Point, 4th Floor, 152 S.P. Mukherjee Road, Kolkata 700026)",
+   "phone": null,
+   "email": "metrikolkata@hotmail.com",
+   "website": null,
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "certificate-course-in-maritime-catering",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "general-purpose-rating",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "orientation-course-for-catering-personnel",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-fpff",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pst",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "tanker-familiarisation-oil",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-s-cook",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "303008",
+   "name": "Hoon Maritime Institute",
+   "shortName": "HM",
+   "color": "#B45309",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "1/1 New Taratala Road, Kolkata 700088",
+   "phone": "+91 98310 46240",
+   "email": "hmi.kolkata@hoon.co.in",
+   "website": "hoon.co.in",
+   "sourceNote": "DG Shipping approved-course records and the institute's website (hoon.co.in)",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "chief-mate-fg-phase-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "chief-mate-fg-phase-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "master-fg-advanced-shipboard-management",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "second-mate-fg-competency-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-in-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "crowd-management-passenger-safety-and-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-care",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "proficiency-in-survival-craft-and-rescue-boats",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-advanced-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-fpff",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-care",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pscrb",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pst",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-oil-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-oil-and-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "automatic-radar-plotting-aids",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "diesel-engine-combustion-gas-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "electronic-chart-display-and-information-systems",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-observer-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-and-navigation-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-security-officer",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-ships-using-igf-code-fuels",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-ships-using-igf-code-fuels",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "general-operator-s-certificate-for-gmdss",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "vertical-integration-course-for-trainers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "303011",
+   "name": "Marine Educational Charitable Trust",
+   "shortName": "MT",
+   "color": "#0F766E",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "321 B, Diamond Harbour Road, Behala, Kolkata 700034",
+   "phone": null,
+   "email": "mectcalcutta@gmail.com",
+   "website": "www.mectkolkata.com",
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "meo-class-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-iv",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "diesel-engine-combustion-gas-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-security-officer",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "303012",
+   "name": "Marine Education Charitable Trust (Extended Campus)",
+   "shortName": "MT",
+   "color": "#334155",
+   "city": "Bakrahat",
+   "district": "South 24 Parganas",
+   "state": "West Bengal",
+   "address": "Nodakhali Chara Dongaria, Bakrahat, Raipur Road, South 24 Parganas 743318",
+   "phone": null,
+   "email": "mectextn@gmail.com",
+   "website": null,
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "chief-mate-fg-phase-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "chief-mate-fg-phase-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "second-mate-fg-competency-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-in-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-oil-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "augmentation-of-fpff-practical-tanker-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-oil-and-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "tanker-familiarisation-chemical",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "tanker-familiarisation-oil",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "303013",
+   "name": "Mercantile Marine Academy",
+   "shortName": "MM",
+   "color": "#066A90",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "P2M, G769, Road No. 370, 15/21, Pillar No. 126, New BBT Road, Chakmir, Benepukur, Maheshtala, Kolkata 700141",
+   "phone": "+91 92962 06661, +91 92962 06660, +91 90070 79816",
+   "email": "mmakolkata@gmail.com",
+   "website": "www.mmatrust.com",
+   "sourceNote": "DG Shipping approved-course records and the institute's website (mmatrust.com)",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "chief-mate-fg-phase-i",
+     "fee": 19979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹26,639)"
+    },
+    {
+     "course": "chief-mate-fg-phase-ii",
+     "fee": 19979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹26,639)"
+    },
+    {
+     "course": "meo-class-i",
+     "fee": 19979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹26,639)"
+    },
+    {
+     "course": "meo-class-ii",
+     "fee": 19979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹26,639)"
+    },
+    {
+     "course": "second-mate-fg-competency-course",
+     "fee": 19999,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹22,221)"
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": 8979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹10,564)"
+    },
+    {
+     "course": "crisis-management-and-human-behaviour",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "crowd-management-passenger-safety-and-safety-training",
+     "fee": 2979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹3,505)"
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": 3979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹4,681)"
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-care",
+     "fee": 5879,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹6,916)"
+    },
+    {
+     "course": "medical-first-aid",
+     "fee": 1579,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹1,858)"
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": 7179,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹8,446)"
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-fpff",
+     "fee": 1180,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹1,388)"
+    },
+    {
+     "course": "refresher-training-in-medical-first-aid",
+     "fee": 1679,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹1,975)"
+    },
+    {
+     "course": "refresher-training-in-pst",
+     "fee": 1430,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹1,682)"
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers",
+     "fee": 5879,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹6,916)"
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "revalidation-training-for-masters-and-deck-officers",
+     "fee": 8454,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹9,946)"
+    },
+    {
+     "course": "advanced-training-for-chemical-tanker-cargo-operations",
+     "fee": 7479,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹8,799)"
+    },
+    {
+     "course": "advanced-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": 8379,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹9,858)"
+    },
+    {
+     "course": "advanced-training-for-oil-tanker-cargo-operations",
+     "fee": 5879,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹6,916)"
+    },
+    {
+     "course": "augmentation-of-fpff-practical-tanker-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": 4399,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹5,499)"
+    },
+    {
+     "course": "basic-training-for-oil-and-chemical-tanker-cargo-operations",
+     "fee": 3433,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹3,858)"
+    },
+    {
+     "course": "engine-room-simulator-management-level",
+     "fee": 4879,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹5,740)"
+    },
+    {
+     "course": "engine-room-simulator-operational-level",
+     "fee": 2879,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹3,387)"
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": 1629,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹1,916)"
+    },
+    {
+     "course": "ship-security-officer",
+     "fee": 2729,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹3,211)"
+    },
+    {
+     "course": "basic-training-for-ships-using-igf-code-fuels",
+     "fee": 7879,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹9,269)"
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-management-level",
+     "fee": 7299,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹8,587)"
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-operational-level",
+     "fee": 2169,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹2,552)"
+    },
+    {
+     "course": "vertical-integration-course-for-trainers",
+     "fee": 6979,
+     "feeSource": "mmatrust.com, 19 Nov 2026",
+     "feeNote": "Offer price on the institute website (regular ₹8,211)"
+    }
+   ]
+  },
+  {
+   "mtiNumber": "303014",
+   "name": "SEI Educational Trust",
+   "shortName": "SE",
+   "color": "#1D3F63",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "Debamita, B.B.T. Road, Vill. Gopalpur, PO Sarkarpool, PS Maheshtala, Kolkata 700143",
+   "phone": "+91 98307 82955, +91 90736 82955",
+   "email": "booking@seiedutrust.com",
+   "website": "seiedutrust.com",
+   "sourceNote": "DG Shipping approved-course records and the institute's website (seiedutrust.com)",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "chief-mate-fg-phase-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "chief-mate-fg-phase-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "master-fg-advanced-shipboard-management",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "second-mate-fg-competency-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-in-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-care",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "proficiency-in-survival-craft-and-rescue-boats",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-advanced-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-fpff",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-care",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pscrb",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pst",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-nautical-officers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "revalidation-training-for-masters-and-deck-officers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-oil-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "augmentation-of-fpff-practical-tanker-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-oil-and-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "automatic-radar-plotting-aids",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "diesel-engine-combustion-gas-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "electronic-chart-display-and-information-systems",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "liquid-cargo-handling-simulator-oil-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-observer-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-and-navigation-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-manoeuvring-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "general-operator-s-certificate-for-gmdss",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "high-voltage-safety-and-switchgear-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "303016",
+   "name": "Sensea Maritime Academy",
+   "shortName": "SM",
+   "color": "#8C2F39",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "LP-21/1/9, Rampur, B.B.T. Road, Maheshtala, Kolkata 700141",
+   "phone": "033 2401 8060, +91 98312 31290",
+   "email": "admission@senseamarine.com",
+   "website": "senseamarine.com",
+   "sourceNote": "DG Shipping approved-course records and the institute's website (senseamarine.com)",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "chief-mate-fg-phase-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "chief-mate-fg-phase-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "second-mate-fg-competency-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-in-fire-fighting",
+     "fee": 4955,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": 10055,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "crowd-management-passenger-safety-and-safety-training",
+     "fee": 3655,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": 8055,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "fire-prevention-and-fire-fighting",
+     "fee": 3655,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "medical-first-aid",
+     "fee": 2555,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": 8555,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": 3055,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "proficiency-in-survival-craft-and-rescue-boats",
+     "fee": 5055,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-advanced-fire-fighting",
+     "fee": 3255,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-fpff",
+     "fee": 999,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-first-aid",
+     "fee": 1744,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pscrb",
+     "fee": 3355,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pst",
+     "fee": 1710,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "augmentation-of-fpff-practical-tanker-fire-fighting",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-liquefied-gas-tanker-cargo-operations",
+     "fee": 3855,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-oil-and-chemical-tanker-cargo-operations",
+     "fee": 3855,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "automatic-radar-plotting-aids",
+     "fee": 4055,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "electronic-chart-display-and-information-systems",
+     "fee": 7255,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "radar-observer-simulator",
+     "fee": 6555,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": 2355,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "general-operator-s-certificate-for-gmdss",
+     "fee": 24990,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "assessment-examination-and-certification-of-seafarers",
+     "fee": 28055,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    },
+    {
+     "course": "vertical-integration-course-for-trainers",
+     "fee": 8055,
+     "feeSource": "senseamarine.com, 19 Nov 2026",
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "305018",
+   "name": "Fosma Maritime Institute & Research Organisation (Kolkata)",
+   "shortName": "FM",
+   "color": "#2E6B4F",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "305, Godrej Waterside Tower-II, Sector V, Salt Lake, Kolkata 700091",
+   "phone": "033 4409 1399, +91 70037 83533",
+   "email": "fosmakolkata@gmail.com",
+   "website": "fosma.net",
+   "sourceNote": "DG Shipping approved-course records and the institute's website (fosma.net)",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "chief-mate-fg-phase-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "chief-mate-fg-phase-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-i",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "meo-class-ii",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "master-fg-advanced-shipboard-management",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "second-mate-fg-competency-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "second-mate-fg-foundation-course",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "crisis-management-and-human-behaviour",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "crowd-management-passenger-safety-and-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-care",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-care",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-medical-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-engineers-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-and-updating-training-for-masters-and-deck-officers-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "revalidation-training-for-masters-and-deck-officers",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-chemical-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "advanced-training-for-oil-tanker-cargo-operations",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "automatic-radar-plotting-aids",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "diesel-engine-combustion-gas-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "electronic-chart-display-and-information-systems",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "engine-room-simulator-operational-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "liquid-cargo-handling-simulator-oil-management-level",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-observer-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "radar-and-navigation-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-manoeuvring-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-security-officer",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "general-operator-s-certificate-for-gmdss",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "train-the-simulator-trainer-and-assessor",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "307030",
+   "name": "The Institute of Marine Engineers (India), Kolkata",
+   "shortName": "IM",
+   "color": "#6B4C9A",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "Flat No. A-1/2, Siddhartha Apartments, 31/3 Sahapur Colony, Block J, New Alipore, Kolkata 700053",
+   "phone": "8697430058",
+   "email": "principalkolkata@imare.in",
+   "website": "www.imare.in",
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "crisis-management-and-human-behaviour",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "crowd-management-passenger-safety-and-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-security-officer",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-training-for-ships-using-igf-code-fuels",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "312020",
+   "name": "Trident College of Marine Technology",
+   "shortName": "TC",
+   "color": "#B45309",
+   "city": "Pailan",
+   "district": "South 24 Parganas",
+   "state": "West Bengal",
+   "address": "Bengal Pailan Park, Phase-II, Amgachia Road, PO Pailan, PS Bishnupur, South 24 Parganas 700104",
+   "phone": null,
+   "email": "tcmtcampus@gmail.com",
+   "website": "www.tcmtindia.com",
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "certificate-course-in-maritime-catering",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "general-purpose-rating",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "basic-safety-training",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "elementary-first-aid",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-safety-and-social-responsibilities",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "personal-survival-techniques",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "refresher-training-in-pst",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "electronic-chart-display-and-information-systems",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "ship-manoeuvring-simulator",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    },
+    {
+     "course": "security-training-for-seafarers-with-designated-security-duties",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  },
+  {
+   "mtiNumber": "314024",
+   "name": "The Neotia University",
+   "shortName": "TN",
+   "color": "#0F766E",
+   "city": "Kolkata",
+   "district": "Kolkata",
+   "state": "West Bengal",
+   "address": "Jhinga, Diamond Harbour Road, PO Amira, Kolkata 743368",
+   "phone": null,
+   "email": "hodmre@tnu.in",
+   "website": "www.tnu.in",
+   "sourceNote": "DG Shipping approved-course records",
+   "checkedAt": "2026-11-19",
+   "publish": true,
+   "offerings": [
+    {
+     "course": "b-sc-nautical-science",
+     "fee": 1061000,
+     "feeSource": "tnu.in fee structure 2026-27",
+     "feeNote": "Total course fee 2026-27, Indian students"
+    },
+    {
+     "course": "be-b-tech-marine-engineering",
+     "fee": 1260000,
+     "feeSource": "tnu.in fee structure 2026-27",
+     "feeNote": "Total course fee 2026-27, Indian students"
+    },
+    {
+     "course": "diploma-in-nautical-science",
+     "fee": 261000,
+     "feeSource": "tnu.in fee structure 2026-27",
+     "feeNote": "Total course fee 2026-27, Indian students"
+    },
+    {
+     "course": "graduate-marine-engineering",
+     "fee": 360000,
+     "feeSource": "tnu.in fee structure 2026-27",
+     "feeNote": "Total course fee 2026-27, Indian students (listed by the university as PG Diploma in Marine Engineering)"
+    },
+    {
+     "course": "orientation-course-for-catering-personnel",
+     "fee": null,
+     "feeSource": null,
+     "feeNote": null
+    }
+   ]
+  }
+ ]
+}

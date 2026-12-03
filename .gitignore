@@ -1,0 +1,16 @@
+node_modules
+.next
+.env
+data/*.db*
+uploads/
+tsconfig.tsbuildinfo
+private-storage/
+
+# Never upload: local env files, test email log, logs, test data
+.env.*
+!.env.example
+data/outbox*.jsonl
+*.log
+test-private/
+test-uploads/
+.DS_Store
