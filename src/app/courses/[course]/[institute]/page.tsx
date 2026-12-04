@@ -57,7 +57,7 @@ export default async function CourseDetail({ params }: P) {
               <ul className="grid gap-2">{o.upcoming.map((b) => (
                 <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-line px-4 py-3">
                   <div><b className="block text-navy-900">{fmtDate(b.startDate)}</b>{b.note && <span className="text-[13px] text-ink-muted">{b.note}</span>}</div>
-                  <div className="flex items-center gap-3"><span className="text-[13px] text-ink-muted">{b.seatsLeft} of {b.seatsTotal} seats left</span><Seats left={b.seatsLeft} /></div>
+                  <div className="flex flex-wrap items-center gap-3"><span className="text-[13px] text-ink-muted">{b.seatsLeft} of {b.seatsTotal} seats left</span><Seats left={b.seatsLeft} />{b.seatsLeft > 0 && <a href={`/batches/${b.id}`} className="btn btn-accent btn-sm">Book this seat</a>}</div>
                 </li>))}</ul>
             )}
           </section>

@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { LockKeyhole, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 
-const links = [['Home', '/'], ['Courses', '/courses'], ['Jobs', '/jobs'], ['Ship Registration', '/ship-registration'], ['Institutes', '/institutes'], ['About Us', '/about'], ['Contact', '/contact']] as const;
+const links = [['Home', '/'], ['Courses', '/courses'], ['Batch Calendar', '/batches'], ['Jobs', '/jobs'], ['Ship Registration', '/ship-registration'], ['Institutes', '/institutes'], ['About Us', '/about'], ['Contact', '/contact']] as const;
 
 /** Main navigation. `overlay` sits transparent over the homepage hero; inner pages use the solid bar. */
 export function Navbar({ overlay = false }: { overlay?: boolean }) {

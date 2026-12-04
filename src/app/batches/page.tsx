@@ -1,0 +1,90 @@
+import type { Metadata } from 'next';
+import { Clock, MapPin } from 'lucide-react';
+import { SitePage } from '@/components/SitePage';
+import { InstLogo, Seats, Verified } from '@/components/courses/ui';
+import { monthKey, upcomingBatches, type BatchFilters } from '@/lib/catalog';
+import { feeText } from '@/lib/utils';
+
+export const dynamic = 'force-dynamic';
+export const metadata: Metadata = {
+  title: 'Batch calendar · Book a seat in an upcoming maritime course',
+  description: 'Upcoming batch dates, fees and seats left for STCW, refresher and other maritime courses across institutes. Request a seat in a minute.',
+};
+type SP = Record<string, string | undefined>;
+
+const sel = 'block h-11 w-full rounded-md border-2 border-line bg-white px-3 text-sm font-semibold text-navy-900 outline-none focus:border-ocean-500';
+const lbl = 'mb-1.5 block text-sm font-bold text-navy-900';
+const monthName = (k: string) => new Date(Number(k.slice(0, 4)), Number(k.slice(5)) - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+
+export default async function BatchCalendar({ searchParams: sp }: { searchParams: SP }) {
+  const f: BatchFilters = { course: sp.course, city: sp.city, month: sp.month, available: sp.available === '1' };
+  const [all, list] = await Promise.all([upcomingBatches(), upcomingBatches(f)]);
+  const courses = [...new Map(all.map((b) => [b.offering.course.slug, b.offering.course.title])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  const cities = [...new Set(all.map((b) => b.offering.institute.city))].sort();
+  const months = [...new Set(all.map((b) => monthKey(b.startDate)))];
+  const filtered = Boolean(f.course || f.city || f.month || f.available);
+  const groups = new Map<string, typeof list>();
+  for (const b of list) { const k = monthKey(b.startDate); groups.set(k, [...(groups.get(k) ?? []), b]); }
+  const askHref = `/enquire?type=COURSE${f.course ? `&q=${encodeURIComponent(courses.find(([s]) => s === f.course)?.[1] ?? '')}` : ''}${f.city ? `&city=${encodeURIComponent(f.city)}` : ''}${f.month ? `&month=${f.month}` : ''}`;
+
+  return (
+    <SitePage title="Batch calendar" sub="Upcoming batches at every institute on one page. Pick a date, request the seat, and we confirm it with the institute." crumbs={[['Home', '/'], ['Batch calendar']]}>
+      <div className="wrap py-8">
+        <form action="/batches" className="grid gap-4 rounded-lg border border-line bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-[2fr_1.2fr_1.2fr_auto] lg:items-end">
+          <label><span className={lbl}>Course</span><select name="course" defaultValue={f.course ?? ''} className={sel}><option value="">All courses</option>{courses.map(([s, t]) => <option key={s} value={s}>{t}</option>)}</select></label>
+          <label><span className={lbl}>City</span><select name="city" defaultValue={f.city ?? ''} className={sel}><option value="">All cities</option>{cities.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <label><span className={lbl}>Month</span><select name="month" defaultValue={f.month ?? ''} className={sel}><option value="">Any month</option>{months.map((m) => <option key={m} value={m}>{monthName(m)}</option>)}</select></label>
+          <div className="flex gap-2"><button className="btn btn-primary flex-1">Show batches</button>{filtered && <a href="/batches" className="btn btn-ghost">Reset</a>}</div>
+          <label className="flex items-center gap-2.5 text-sm font-semibold text-ink sm:col-span-2 lg:col-span-4"><input type="checkbox" name="available" value="1" defaultChecked={f.available} className="h-4 w-4 accent-ocean-500" />Only batches with seats left</label>
+        </form>
+
+        <p className="mb-2 mt-6 text-sm font-bold text-ink-muted">{list.length} upcoming batch{list.length === 1 ? '' : 'es'}</p>
+        {list.length === 0 ? (
+          <div className="rounded-lg border-2 border-dashed border-line-strong/60 bg-white px-6 py-12 text-center">
+            <p className="font-bold text-navy-900">{filtered ? 'No batches match these filters.' : 'Batch dates are being added.'}</p>
+            <p className="mt-1 text-sm text-ink-muted">Tell us the course and month you need and we will find a seat for you.</p>
+            <div className="mt-4 flex justify-center gap-2">{filtered && <a href="/batches" className="btn btn-outline btn-sm">Clear filters</a>}<a href={askHref} className="btn btn-accent btn-sm">Ask us for a date</a></div>
+          </div>
+        ) : [...groups.entries()].map(([k, rows]) => (
+          <section key={k} className="mt-6 first-of-type:mt-0">
+            <h2 className="mb-3 text-lg font-extrabold text-navy-900">{monthName(k)}</h2>
+            <ul className="grid gap-3">
+              {rows.map((b) => {
+                const o = b.offering;
+                const full = b.seatsLeft <= 0;
+                return (
+                  <li key={b.id} className="grid items-center gap-4 rounded-lg border border-line bg-white p-4 shadow-sm transition hover:border-ocean-100 hover:shadow-md sm:grid-cols-[72px_1fr] lg:grid-cols-[72px_1fr_150px_170px]">
+                    <div className="flex items-center gap-3 sm:block sm:rounded-md sm:bg-ocean-50 sm:py-2.5 sm:text-center">
+                      <span className="text-2xl font-extrabold leading-7 text-navy-900 sm:block">{b.startDate.getDate()}</span>
+                      <span className="text-xs font-bold uppercase tracking-[0.5px] text-ocean-600 sm:block">{b.startDate.toLocaleDateString('en-IN', { month: 'short' })} · {b.startDate.toLocaleDateString('en-IN', { weekday: 'short' })}</span>
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-[17px] font-bold leading-6 text-navy-900"><a href={`/courses/${o.course.slug}/${o.institute.slug}`} className="hover:text-ocean-600">{o.course.title}</a></h3>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] font-semibold text-ink-muted">
+                        <span className="inline-flex items-center gap-2"><InstLogo i={o.institute} size={22} /><a href={`/institutes/${o.institute.slug}`} className="text-navy-900 hover:text-ocean-600">{o.institute.name}</a></span>
+                        {o.institute.verified && <Verified />}
+                        <span className="inline-flex items-center gap-1"><MapPin size={14} className="text-ocean-500" aria-hidden />{o.institute.city}</span>
+                        <span className="inline-flex items-center gap-1"><Clock size={14} className="text-ocean-500" aria-hidden />{o.course.duration}</span>
+                      </div>
+                      {b.note && <p className="mt-1 text-[13px] text-ink-muted">{b.note}</p>}
+                    </div>
+                    <div className="sm:col-start-2 lg:col-start-auto lg:text-right">
+                      <div className="text-xs font-bold uppercase tracking-[0.5px] text-ink-muted">Course fee</div>
+                      <div className={`font-extrabold text-navy-900 ${o.fee == null ? 'text-base' : 'text-xl'}`}>{feeText(o.fee)}</div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:col-start-2 lg:col-start-auto lg:flex-col lg:items-stretch lg:text-center">
+                      <span className="lg:self-center"><Seats left={b.seatsLeft} /></span>
+                      {full ? <a href={`/enquire?type=COURSE&offering=${o.id}`} className="btn btn-outline btn-sm">Ask for next date</a>
+                        : <a href={`/batches/${b.id}`} className="btn btn-accent btn-sm">Book this seat</a>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+        <p className="mt-6 text-xs leading-5 text-ink-muted">Dates, fees and seats come from the institutes and can change. A seat is yours only after we confirm it with the institute; do not pay anyone before that.</p>
+      </div>
+    </SitePage>
+  );
+}

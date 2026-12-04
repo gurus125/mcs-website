@@ -28,6 +28,8 @@ npm run seed-demo
 | --- | --- |
 | `/courses` | Search results with filters (course, category, city, budget, rating, verified, seats, batch month) and sorting. Compare up to 4 courses at `/courses/compare`. |
 | `/courses/<course>/<institute>` | Course detail: fee, batches, eligibility, facilities, enquiry form tied to that exact course. |
+| `/batches` | Batch calendar: every upcoming batch at every institute on one page, with date, fee and seats left. Filter by course, city and month. |
+| `/batches/<id>` | "Book this seat" form for one batch (name, mobile, rank). No payment is taken. The visitor gets a reference such as `MCS-7KQ2MX` and, if a WhatsApp number is saved under Site photos & contact, a button that opens WhatsApp with the booking details already typed. |
 | `/institutes`, `/institutes/<slug>` | Institute list and profile with gallery, courses, batches and student reviews (anyone can write one; it appears only after staff approve it). |
 | `/jobs`, `/jobs/<slug>` | Job list (offshore/onshore) and detail with an apply form: CV upload (PDF/Word, 5 MB) and/or a DockLock share link. |
 | `/ship-registration`, `/about`, `/contact`, `/privacy`, `/terms` | Text editable in the admin panel under **Page content**. |
@@ -56,7 +58,8 @@ Run the unit tests with `npm test`.
 
 ## What the admin panel manages
 - **Enquiries**: course enquiries, job applications, ship registration/flag requests and contact messages from the website. Search, page through, export to CSV (opens in Excel), set status, assign to staff, keep notes, call or WhatsApp. Job applications show a **Download CV** button (CVs are stored privately, staff-only) and the applicant's DockLock link if given.
-- **New-enquiry email alerts**: list staff addresses under Site settings → "Email alerts for new enquiries". Needs email sending set up (`RESEND_API_KEY` + `EMAIL_FROM`, see `docs/DOCKLOCK.md`).
+- **Seat bookings**: seat requests from the batch calendar. Each one moves through Requested → Seat confirmed → Paid → Attended (or Cancelled). Record the fee agreed, the amount paid and your commission; the top of the page totals what has been collected and earned on Paid and Attended bookings. Seats left are **not** reduced automatically: after the institute confirms, update the batch under Institutes. The same person requesting the same batch twice gets their first reference back instead of a duplicate.
+- **New-enquiry email alerts** (also sent for new seat bookings): list staff addresses under Site settings → "Email alerts for new enquiries". Needs email sending set up (`RESEND_API_KEY` + `EMAIL_FROM`, see `docs/DOCKLOCK.md`).
 - **Course catalogue**: courses such as DNS, GME, BST, with photo, duration, tag and "show on homepage".
 - **Institutes**: details, logo, cover photo, **photo gallery** (add, reorder, remove), verified badge, and for each institute the courses it offers with fee, eligibility and **batches** (date, seats left).
 - **Reviews**: approve or reject student reviews. An institute's star rating is calculated only from approved reviews (ratings can no longer be typed in by hand; old typed ratings are no longer shown).

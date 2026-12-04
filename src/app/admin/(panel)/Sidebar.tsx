@@ -1,12 +1,13 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { BookOpen, Briefcase, Building2, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, LogOut, Menu, MessageSquareQuote, Star, Users, X } from 'lucide-react';
+import { BookOpen, Briefcase, Building2, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, LogOut, Menu, MessageSquareQuote, Star, Ticket, Users, X } from 'lucide-react';
 import { LogoMark } from '@/components/Logo';
 
 const NAV = [
   ['/admin', 'Dashboard', LayoutDashboard],
   ['/admin/enquiries', 'Enquiries', Inbox],
+  ['/admin/bookings', 'Seat bookings', Ticket],
   ['/admin/courses', 'Course catalogue', BookOpen],
   ['/admin/institutes', 'Institutes', Building2],
   ['/admin/jobs', 'Jobs', Briefcase],
@@ -17,7 +18,7 @@ const NAV = [
   ['/admin/users', 'Staff accounts', Users, 'ADMIN'],
 ] as const;
 
-export function Sidebar({ user, newCount, pendingReviews, logout }: { user: { name: string; role: string }; newCount: number; pendingReviews: number; logout: () => Promise<void> }) {
+export function Sidebar({ user, newCount, newBookings, pendingReviews, logout }: { user: { name: string; role: string }; newCount: number; newBookings: number; pendingReviews: number; logout: () => Promise<void> }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const items = NAV.filter((n) => !n[3] || n[3] === user.role);
@@ -35,6 +36,7 @@ export function Sidebar({ user, newCount, pendingReviews, logout }: { user: { na
             <a key={href} href={href} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-bold transition ${active(href) ? 'bg-ocean-500 text-white' : 'hover:bg-navy-800 hover:text-white'}`}>
               <Icon size={18} aria-hidden />{label}
               {href === '/admin/enquiries' && newCount > 0 && <span className="ml-auto rounded-full bg-accent-500 px-2 text-xs text-navy-900">{newCount}</span>}
+              {href === '/admin/bookings' && newBookings > 0 && <span className="ml-auto rounded-full bg-accent-500 px-2 text-xs text-navy-900">{newBookings}</span>}
               {href === '/admin/reviews' && pendingReviews > 0 && <span className="ml-auto rounded-full bg-accent-500 px-2 text-xs text-navy-900">{pendingReviews}</span>}
             </a>
           ))}

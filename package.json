@@ -13,7 +13,7 @@
     "seed-demo": "tsx scripts/seed-demo.ts",
     "import-institutes": "tsx scripts/import-institutes.ts",
     "setup": "npm run db:migrate",
-    "test": "tsx --test tests/status.test.ts tests/rules.test.ts",
+    "test": "tsx --test tests/status.test.ts tests/rules.test.ts tests/booking.test.ts",
     "reminders": "tsx scripts/reminders.ts"
   },
   "dependencies": {

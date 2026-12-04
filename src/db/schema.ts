@@ -168,6 +168,35 @@ export const enquiries = sqliteTable('enquiries', {
   updatedAt: updated(),
 }, (t) => ({ i: index('enquiry_status').on(t.status) }));
 
+/** A seat request for one batch. Course, institute, date and fee are copied in so the record survives later edits. */
+export const BOOKING_STATUSES = ['REQUESTED', 'CONFIRMED', 'PAID', 'ATTENDED', 'CANCELLED'] as const;
+export const bookings = sqliteTable('bookings', {
+  id: id(),
+  /** Short code the seafarer can quote on the phone or WhatsApp, e.g. MCS-7KQ2MX. */
+  ref: text('ref').notNull().unique(),
+  batchId: text('batch_id').references(() => batches.id, { onDelete: 'set null' }),
+  offeringId: text('offering_id').references(() => offerings.id, { onDelete: 'set null' }),
+  courseTitle: text('course_title').notNull(),
+  courseCode: text('course_code').notNull(),
+  instituteName: text('institute_name').notNull(),
+  instituteCity: text('institute_city').notNull(),
+  batchDate: integer('batch_date', { mode: 'timestamp' }).notNull(),
+  /** Fee shown when the seat was requested; staff can correct it. null = fee on request. */
+  fee: integer('fee'),
+  name: text('name').notNull(),
+  phone: text('phone').notNull(),
+  email: text('email'),
+  rank: text('rank'),
+  message: text('message'),
+  status: text('status', { enum: BOOKING_STATUSES }).notNull().default('REQUESTED'),
+  amountPaid: integer('amount_paid'),
+  commission: integer('commission'),
+  notes: text('notes'),
+  assignedToId: text('assigned_to_id').references(() => users.id, { onDelete: 'set null' }),
+  createdAt: created(),
+  updatedAt: updated(),
+}, (t) => ({ s: index('booking_status').on(t.status), b: index('booking_batch').on(t.batchId) }));
+
 export const institutePhotos = sqliteTable('institute_photos', {
   id: id(),
   instituteId: text('institute_id').notNull().references(() => institutes.id, { onDelete: 'cascade' }),
@@ -215,7 +244,14 @@ export const enquiriesRelations = relations(enquiries, ({ one }) => ({
   assignedTo: one(users, { fields: [enquiries.assignedToId], references: [users.id] }),
 }));
 
+export const bookingsRelations = relations(bookings, ({ one }) => ({
+  batch: one(batches, { fields: [bookings.batchId], references: [batches.id] }),
+  offering: one(offerings, { fields: [bookings.offeringId], references: [offerings.id] }),
+  assignedTo: one(users, { fields: [bookings.assignedToId], references: [users.id] }),
+}));
+
 export type User = typeof users.$inferSelect;
+export type Booking = typeof bookings.$inferSelect;
 export type CourseType = typeof courseTypes.$inferSelect;
 export type Institute = typeof institutes.$inferSelect;
 export type Offering = typeof offerings.$inferSelect;

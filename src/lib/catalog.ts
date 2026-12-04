@@ -11,6 +11,9 @@ export async function ratingsByInstitute(ids?: string[]) {
   return new Map(rows.map((r) => [r.id, { rating: Math.round(r.avg * 10) / 10, count: r.n }]));
 }
 
+/** "2027-01" for a batch date, in the server's local time (batch dates are stored as local midnight). */
+export const monthKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+
 const todayStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 
 export const BUDGETS = [
@@ -50,7 +53,7 @@ export async function searchOfferings(f: CourseFilters) {
   if (f.verified) list = list.filter((o) => o.institute.verified);
   if (f.available) list = list.filter((o) => o.upcoming.some((b) => b.seatsLeft > 0));
   if (f.minRating) list = list.filter((o) => (o.rating?.rating ?? 0) >= f.minRating!);
-  if (f.month && /^\d{4}-\d{2}$/.test(f.month)) list = list.filter((o) => o.upcoming.some((b) => b.startDate.toISOString().slice(0, 7) === f.month));
+  if (f.month && /^\d{4}-\d{2}$/.test(f.month)) list = list.filter((o) => o.upcoming.some((b) => monthKey(b.startDate) === f.month));
   const nextTime = (o: OfferingCard) => o.next?.startDate.getTime() ?? Infinity;
   const sorters: Record<string, (a: OfferingCard, b: OfferingCard) => number> = {
     // Courses with "fee on request" always go after those with a published fee.
@@ -77,6 +80,25 @@ export async function getOfferingBySlugs(courseSlug: string, instituteSlug: stri
 export async function getOfferingsByIds(ids: string[]) {
   const all = await allOfferings();
   return ids.map((id) => all.find((o) => o.id === id)).filter(Boolean) as OfferingCard[];
+}
+
+/* ───────── batch calendar ───────── */
+export type BatchFilters = { course?: string; city?: string; month?: string; available?: boolean };
+
+/** Every upcoming batch across all institutes, soonest first. */
+export async function upcomingBatches(f: BatchFilters = {}) {
+  let list = (await allOfferings()).flatMap(({ upcoming, next: _next, ...o }) => upcoming.map((b) => ({ ...b, offering: o })));
+  if (f.course) list = list.filter((b) => b.offering.course.slug === f.course);
+  if (f.city) list = list.filter((b) => b.offering.institute.city.toLowerCase() === f.city!.toLowerCase());
+  if (f.month && /^\d{4}-\d{2}$/.test(f.month)) list = list.filter((b) => monthKey(b.startDate) === f.month);
+  if (f.available) list = list.filter((b) => b.seatsLeft > 0);
+  return list.sort((a, b) => a.startDate.getTime() - b.startDate.getTime() || (a.offering.fee ?? Infinity) - (b.offering.fee ?? Infinity));
+}
+export type BatchRow = Awaited<ReturnType<typeof upcomingBatches>>[number];
+
+/** An upcoming batch at a published institute, or null (past, deleted or unpublished). */
+export async function getUpcomingBatch(id: string) {
+  return (await upcomingBatches()).find((b) => b.id === id) ?? null;
 }
 
 /* ───────── institutes ───────── */
