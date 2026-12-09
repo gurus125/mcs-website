@@ -3,8 +3,10 @@ import { and, eq, inArray, isNotNull } from 'drizzle-orm';
 import { db, schema } from '@/db';
 import { daysBetween, todayISO } from '../status';
 import { reminderType } from '../reminderRules';
+import { fmtBatchDay } from '../renewal';
 import { appUrl } from './http';
 import { emailConfigured, sendEmail } from './mailer';
+import { loadRenewals } from './renewals';
 
 /**
  * Reminder rules
@@ -17,6 +19,9 @@ import { emailConfigured, sendEmail } from './mailer';
  * - Users who switched reminder emails off get the row recorded as SKIPPED (history, nothing sent).
  * - Failed sends are retried on later runs, at most 3 attempts.
  * - "Expired" reminders are only created for documents that expired within the last 30 days.
+ * - Only confirmed email addresses are emailed. An account that has not confirmed yet has nothing recorded,
+ *   so its reminders are not used up and go out on the first run after it confirms.
+ * - Under a certificate that a course renews, the email gives that course, its next batch and a booking link.
  */
 const MAX_ATTEMPTS = 3;
 
@@ -28,12 +33,12 @@ export async function runReminders(now = new Date()): Promise<ReminderRunResult>
   const today = todayISO(undefined, now);
   const D = schema.dlDocuments, N = schema.dlNotifications, P = schema.dlProfiles;
 
-  const docs = await db.select({ id: D.id, userId: D.userId, name: D.name, expiryDate: D.expiryDate, warnDays: P.expiryWarningDays, wantsEmail: P.reminderEmails, fullName: P.fullName, email: schema.dlUsers.email })
+  const docs = await db.select({ id: D.id, userId: D.userId, name: D.name, category: D.category, expiryDate: D.expiryDate, warnDays: P.expiryWarningDays, wantsEmail: P.reminderEmails, fullName: P.fullName, department: P.department, email: schema.dlUsers.email })
     .from(D).innerJoin(P, eq(P.userId, D.userId)).innerJoin(schema.dlUsers, eq(schema.dlUsers.id, D.userId))
-    .where(isNotNull(D.expiryDate));
+    .where(and(isNotNull(D.expiryDate), isNotNull(schema.dlUsers.emailVerifiedAt)));
 
-  type Due = { notificationId: string; name: string; expiryDate: string; daysLeft: number };
-  const byUser = new Map<string, { email: string; fullName: string; items: Due[] }>();
+  type Due = { notificationId: string; name: string; category: string; expiryDate: string; daysLeft: number };
+  const byUser = new Map<string, { email: string; fullName: string; department: string | null; items: Due[] }>();
 
   for (const d of docs) {
     const daysLeft = daysBetween(today, d.expiryDate!);
@@ -44,16 +49,26 @@ export async function runReminders(now = new Date()): Promise<ReminderRunResult>
     if (!d.wantsEmail) continue;
     const row = await db.query.dlNotifications.findFirst({ where: and(eq(N.documentId, d.id), eq(N.notificationType, type), eq(N.expiryDate, d.expiryDate!)) });
     if (!row || !(row.status === 'PENDING' || (row.status === 'FAILED' && row.attempts < MAX_ATTEMPTS))) continue;
-    const u = byUser.get(d.userId) ?? { email: d.email, fullName: d.fullName, items: [] };
-    u.items.push({ notificationId: row.id, name: d.name, expiryDate: d.expiryDate!, daysLeft });
+    const u = byUser.get(d.userId) ?? { email: d.email, fullName: d.fullName, department: d.department, items: [] };
+    u.items.push({ notificationId: row.id, name: d.name, category: d.category, expiryDate: d.expiryDate!, daysLeft });
     byUser.set(d.userId, u);
   }
   result.skipped = (await db.select({ id: N.id }).from(N).where(and(eq(N.status, 'SKIPPED'), eq(N.scheduledFor, today)))).length;
 
+  const renewal = byUser.size ? await loadRenewals('reminder') : null;
+  const base = byUser.size ? appUrl() : '';
   for (const [, u] of byUser) {
     u.items.sort((a, b) => a.daysLeft - b.daysLeft);
-    const lines = u.items.map((i) => `- ${i.name}: ${i.daysLeft < 0 ? `expired on ${i.expiryDate}` : i.daysLeft === 0 ? 'expires today' : `expires on ${i.expiryDate} (${i.daysLeft} days left)`}`);
-    const text = `Hello ${u.fullName.split(' ')[0]},\n\nThese documents in your DockLock wallet need attention:\n\n${lines.join('\n')}\n\nOpen your wallet: ${appUrl()}/docklock/app/expiry\n\nYou can turn these emails off in DockLock > Settings.`;
+    let offers = 0;
+    const lines = u.items.map((i) => {
+      const line = `- ${i.name}: ${i.daysLeft < 0 ? `expired on ${i.expiryDate}` : i.daysLeft === 0 ? 'expires today' : `expires on ${i.expiryDate} (${i.daysLeft} days left)`}`;
+      const offer = renewal?.(i, u.department);
+      if (!offer) return line;
+      offers++;
+      return `${line}\n  ${offer.cta}: ${offer.title}${offer.next ? ` (next batch ${fmtBatchDay(offer.next.date)} in ${offer.next.city})` : ''}\n  ${base}${offer.href}`;
+    });
+    const booking = offers ? '\n\nCourse seats are booked through Marine Consultancy Services. You pay only after a seat is confirmed with the institute.' : '';
+    const text = `Hello ${u.fullName.split(' ')[0]},\n\nThese documents in your DockLock wallet need attention:\n\n${lines.join('\n')}${booking}\n\nOpen your wallet: ${base}/docklock/app/expiry\n\nYou can turn these emails off in DockLock > Settings.`;
     const ids = u.items.map((i) => i.notificationId);
     const r = await sendEmail(u.email, u.items.length === 1 ? `Reminder: ${u.items[0].name} ${u.items[0].daysLeft < 0 ? 'has expired' : 'is expiring soon'}` : `Reminder: ${u.items.length} documents need attention`, text);
     const rows = await db.select({ id: N.id, attempts: N.attempts }).from(N).where(inArray(N.id, ids));

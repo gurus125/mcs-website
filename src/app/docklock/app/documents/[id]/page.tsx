@@ -4,6 +4,8 @@ import { Download, ExternalLink, Link2, Pencil } from 'lucide-react';
 import { requireSeafarer } from '@/docklock/server/session';
 import { getDocument } from '@/docklock/server/documents';
 import { docStatus, daysBetween, todayISO } from '@/docklock/status';
+import { loadRenewals } from '@/docklock/server/renewals';
+import { RenewCard } from '@/docklock/ui/RenewOffer';
 import { DlCard, Notice, dlBtn } from '@/docklock/ui/controls';
 import { DeleteDocButton } from '@/docklock/ui/DocInputs';
 import { StatusPill, fmtDay, fmtSize } from '@/docklock/ui/StatusPill';
@@ -18,6 +20,8 @@ export default async function DocumentPage({ params, searchParams }: { params: {
   const today = todayISO();
   const status = docStatus(d.expiryDate, today, me.profile!.expiryWarningDays);
   const left = d.expiryDate ? daysBetween(today, d.expiryDate) : null;
+  // Suggest the renewal course only once the document is inside the warning period (or already expired).
+  const offer = status === 'EXPIRING' || status === 'EXPIRED' ? (await loadRenewals('docklock'))(d, me.profile!.department) : null;
   const src = `/docklock-files/doc/${d.id}?v=${d.updatedAt.getTime()}`;
   const isPdf = d.mimeType === 'application/pdf';
   const rows: [string, string | null][] = [
@@ -58,6 +62,7 @@ export default async function DocumentPage({ params, searchParams }: { params: {
           )}
         </DlCard>
         <div className="grid content-start gap-6">
+          {offer && <RenewCard offer={offer} />}
           <DlCard title="Details">
             <dl className="grid gap-3 text-sm">
               {rows.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt className="text-xs font-bold text-dl-muted">{k}</dt><dd className="break-words font-semibold text-dl-ink">{v}</dd></div>)}

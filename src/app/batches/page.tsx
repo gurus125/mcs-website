@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Clock, MapPin } from 'lucide-react';
 import { SitePage } from '@/components/SitePage';
 import { InstLogo, Seats, Verified } from '@/components/courses/ui';
-import { monthKey, upcomingBatches, type BatchFilters } from '@/lib/catalog';
+import { coursesBySlug, filterBatches, monthKey, upcomingBatches, type BatchFilters } from '@/lib/catalog';
+import { fromTag } from '@/lib/booking';
 import { feeText } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -10,40 +11,54 @@ export const metadata: Metadata = {
   title: 'Batch calendar · Book a seat in an upcoming maritime course',
   description: 'Upcoming batch dates, fees and seats left for STCW, refresher and other maritime courses across institutes. Request a seat in a minute.',
 };
-type SP = Record<string, string | undefined>;
+type SP = Record<string, string | string[] | undefined>;
 
 const sel = 'block h-11 w-full rounded-md border-2 border-line bg-white px-3 text-sm font-semibold text-navy-900 outline-none focus:border-ocean-500';
 const lbl = 'mb-1.5 block text-sm font-bold text-navy-900';
 const monthName = (k: string) => new Date(Number(k.slice(0, 4)), Number(k.slice(5)) - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
 
 export default async function BatchCalendar({ searchParams: sp }: { searchParams: SP }) {
-  const f: BatchFilters = { course: sp.course, city: sp.city, month: sp.month, available: sp.available === '1' };
-  const [all, list] = await Promise.all([upcomingBatches(), upcomingBatches(f)]);
-  const courses = [...new Map(all.map((b) => [b.offering.course.slug, b.offering.course.title])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  // `course` takes one slug or several separated by commas (DockLock links to all courses that renew a certificate).
+  const asked = [...new Set([sp.course ?? []].flat().join(',').split(',').map((x) => x.trim()).filter(Boolean))].slice(0, 8);
+  const from = fromTag(one(sp.from));
+  const [all, picked] = await Promise.all([upcomingBatches(), coursesBySlug(asked)]);
+  const stale = asked.length > 0 && picked.length === 0; // an old link to a course that is no longer listed
+  const f: BatchFilters = { courses: picked.map((c) => c.slug), city: one(sp.city), month: one(sp.month), available: one(sp.available) === '1' };
+  const list = filterBatches(all, f);
+
+  const withDates = new Map(all.map((b) => [b.offering.course.slug, b.offering.course.title]));
+  const courses = [...withDates.entries(), ...picked.filter((c) => !withDates.has(c.slug)).map((c) => [c.slug, `${c.title} (no dates yet)`] as [string, string])].sort((a, b) => a[1].localeCompare(b[1]));
   const cities = [...new Set(all.map((b) => b.offering.institute.city))].sort();
   const months = [...new Set(all.map((b) => monthKey(b.startDate)))];
-  const filtered = Boolean(f.course || f.city || f.month || f.available);
+  const group = picked.length > 1 ? picked.map((c) => c.slug).join(',') : null;
+  const names = picked.map((c) => c.title);
+  const filtered = Boolean(picked.length || f.city || f.month || f.available);
   const groups = new Map<string, typeof list>();
   for (const b of list) { const k = monthKey(b.startDate); groups.set(k, [...(groups.get(k) ?? []), b]); }
-  const askHref = `/enquire?type=COURSE${f.course ? `&q=${encodeURIComponent(courses.find(([s]) => s === f.course)?.[1] ?? '')}` : ''}${f.city ? `&city=${encodeURIComponent(f.city)}` : ''}${f.month ? `&month=${f.month}` : ''}`;
+  const tail = from ? `?from=${from}` : '';
+  const askHref = `/enquire?type=COURSE${names.length ? `&q=${encodeURIComponent(names.join(' / ').slice(0, 280))}` : ''}${f.city ? `&city=${encodeURIComponent(f.city)}` : ''}${f.month ? `&month=${encodeURIComponent(f.month)}` : ''}${from ? `&from=${from}` : ''}`;
 
   return (
     <SitePage title="Batch calendar" sub="Upcoming batches at every institute on one page. Pick a date, request the seat, and we confirm it with the institute." crumbs={[['Home', '/'], ['Batch calendar']]}>
       <div className="wrap py-8">
+        {stale && <p role="status" className="mb-4 rounded-md bg-accent-100 px-4 py-3 text-sm font-bold text-navy-900">That course is no longer listed, so every upcoming batch is shown.</p>}
         <form action="/batches" className="grid gap-4 rounded-lg border border-line bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-[2fr_1.2fr_1.2fr_auto] lg:items-end">
-          <label><span className={lbl}>Course</span><select name="course" defaultValue={f.course ?? ''} className={sel}><option value="">All courses</option>{courses.map(([s, t]) => <option key={s} value={s}>{t}</option>)}</select></label>
+          {from && <input type="hidden" name="from" value={from} />}
+          <label><span className={lbl}>Course</span><select name="course" defaultValue={group ?? picked[0]?.slug ?? ''} className={sel}><option value="">All courses</option>{group && <option value={group}>{picked.length} courses that fit your certificate</option>}{courses.map(([s, t]) => <option key={s} value={s}>{t}</option>)}</select></label>
           <label><span className={lbl}>City</span><select name="city" defaultValue={f.city ?? ''} className={sel}><option value="">All cities</option>{cities.map((c) => <option key={c}>{c}</option>)}</select></label>
           <label><span className={lbl}>Month</span><select name="month" defaultValue={f.month ?? ''} className={sel}><option value="">Any month</option>{months.map((m) => <option key={m} value={m}>{monthName(m)}</option>)}</select></label>
-          <div className="flex gap-2"><button className="btn btn-primary flex-1">Show batches</button>{filtered && <a href="/batches" className="btn btn-ghost">Reset</a>}</div>
+          <div className="flex gap-2"><button className="btn btn-primary flex-1">Show batches</button>{filtered && <a href={`/batches${tail}`} className="btn btn-ghost">Reset</a>}</div>
           <label className="flex items-center gap-2.5 text-sm font-semibold text-ink sm:col-span-2 lg:col-span-4"><input type="checkbox" name="available" value="1" defaultChecked={f.available} className="h-4 w-4 accent-ocean-500" />Only batches with seats left</label>
         </form>
 
+        {group && <p className="mt-4 text-sm text-ink-muted"><b className="text-navy-900">Showing dates for:</b> {names.join(' · ')}. Not sure which one you need? Request any seat and we will confirm the right course with you before you pay.</p>}
         <p className="mb-2 mt-6 text-sm font-bold text-ink-muted">{list.length} upcoming batch{list.length === 1 ? '' : 'es'}</p>
         {list.length === 0 ? (
           <div className="rounded-lg border-2 border-dashed border-line-strong/60 bg-white px-6 py-12 text-center">
-            <p className="font-bold text-navy-900">{filtered ? 'No batches match these filters.' : 'Batch dates are being added.'}</p>
-            <p className="mt-1 text-sm text-ink-muted">Tell us the course and month you need and we will find a seat for you.</p>
-            <div className="mt-4 flex justify-center gap-2">{filtered && <a href="/batches" className="btn btn-outline btn-sm">Clear filters</a>}<a href={askHref} className="btn btn-accent btn-sm">Ask us for a date</a></div>
+            <p className="font-bold text-navy-900">{names.length ? `No dates are listed yet for ${names.length === 1 ? names[0] : 'these courses'}${f.city || f.month || f.available ? ' with these filters' : ''}.` : filtered ? 'No batches match these filters.' : 'Batch dates are being added.'}</p>
+            <p className="mt-1 text-sm text-ink-muted">{names.length ? 'Tell us when you need it and we will find a seat for you.' : 'Tell us the course and month you need and we will find a seat for you.'}</p>
+            <div className="mt-4 flex justify-center gap-2">{filtered && <a href={`/batches${tail}`} className="btn btn-outline btn-sm">Clear filters</a>}<a href={askHref} className="btn btn-accent btn-sm">Ask us for a date</a></div>
           </div>
         ) : [...groups.entries()].map(([k, rows]) => (
           <section key={k} className="mt-6 first-of-type:mt-0">
@@ -74,8 +89,8 @@ export default async function BatchCalendar({ searchParams: sp }: { searchParams
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 sm:col-start-2 lg:col-start-auto lg:flex-col lg:items-stretch lg:text-center">
                       <span className="lg:self-center"><Seats left={b.seatsLeft} /></span>
-                      {full ? <a href={`/enquire?type=COURSE&offering=${o.id}`} className="btn btn-outline btn-sm">Ask for next date</a>
-                        : <a href={`/batches/${b.id}`} className="btn btn-accent btn-sm">Book this seat</a>}
+                      {full ? <a href={`/enquire?type=COURSE&offering=${o.id}${from ? `&from=${from}` : ''}`} className="btn btn-outline btn-sm">Ask for next date</a>
+                        : <a href={`/batches/${b.id}${tail}`} className="btn btn-accent btn-sm">Book this seat</a>}
                     </div>
                   </li>
                 );

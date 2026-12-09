@@ -3,6 +3,8 @@ import { BellRing, CalendarClock } from 'lucide-react';
 import { requireSeafarer } from '@/docklock/server/session';
 import { expiryOverview, reminderHistory, WINDOWS } from '@/docklock/server/expiry';
 import { emailConfigured } from '@/docklock/server/mailer';
+import { loadRenewals } from '@/docklock/server/renewals';
+import { RenewStrip } from '@/docklock/ui/RenewOffer';
 import { REMINDER_LABEL } from '@/docklock/reminderRules';
 import { DlCard, Notice, dlBtn } from '@/docklock/ui/controls';
 import { StatusPill, fmtDay } from '@/docklock/ui/StatusPill';
@@ -17,6 +19,7 @@ export default async function ExpiryPage({ searchParams }: { searchParams: { wit
   const sel = searchParams.within === 'expired' ? 'expired' : (WINDOWS as readonly number[]).includes(Number(searchParams.within)) ? Number(searchParams.within) : 90;
   const list = sel === 'expired' ? o.expired : o.dated.filter((d) => d.daysLeft >= 0 && d.daysLeft <= (sel as number));
   const history = await reminderHistory(me.id, 15);
+  const renewal = list.length ? await loadRenewals('docklock') : null;
   const tab = (on: boolean) => `flex flex-col items-center rounded-2xl border px-3 py-3 text-center transition ${on ? 'border-dl-primary bg-dl-soft' : 'border-dl-line bg-white hover:border-dl-primary'}`;
   return (
     <>
@@ -38,12 +41,18 @@ export default async function ExpiryPage({ searchParams }: { searchParams: { wit
           <p className="flex items-center gap-2 text-sm text-dl-muted"><CalendarClock size={18} aria-hidden />{sel === 'expired' ? 'No expired documents. Well done.' : `Nothing expires in the next ${sel} days.`}</p>
         ) : (
           <ul className="divide-y divide-dl-line">
-            {list.map((d) => (
-              <li key={d.id}><a href={`/docklock/app/documents/${d.id}`} className="flex flex-wrap items-center justify-between gap-2 py-3 hover:text-dl-primary">
-                <span className="min-w-0"><span className="block font-bold text-dl-ink">{d.name}</span><span className="text-xs text-dl-muted">{d.category} · {d.daysLeft < 0 ? `expired ${fmtDay(d.expiryDate)} (${-d.daysLeft} days ago)` : d.daysLeft === 0 ? 'expires today' : `expires ${fmtDay(d.expiryDate)} · ${d.daysLeft} days left`}</span></span>
-                <StatusPill status={d.status} />
-              </a></li>
-            ))}
+            {list.map((d) => {
+              const offer = renewal?.(d, p.department);
+              return (
+                <li key={d.id}>
+                  <a href={`/docklock/app/documents/${d.id}`} className="flex flex-wrap items-center justify-between gap-2 py-3 hover:text-dl-primary">
+                    <span className="min-w-0"><span className="block font-bold text-dl-ink">{d.name}</span><span className="text-xs text-dl-muted">{d.category} · {d.daysLeft < 0 ? `expired ${fmtDay(d.expiryDate)} (${-d.daysLeft} days ago)` : d.daysLeft === 0 ? 'expires today' : `expires ${fmtDay(d.expiryDate)} · ${d.daysLeft} days left`}</span></span>
+                    <StatusPill status={d.status} />
+                  </a>
+                  {offer && <RenewStrip offer={offer} />}
+                </li>
+              );
+            })}
           </ul>
         )}
         {o.noExpiry > 0 && <p className="mt-4 text-xs text-dl-muted">{o.noExpiry} document{o.noExpiry === 1 ? '' : 's'} with no expiry date provided {o.noExpiry === 1 ? 'is' : 'are'} not tracked here. <a href="/docklock/app/documents?status=NO_EXPIRY" className={dlBtn.link}>Review them</a></p>}

@@ -5,16 +5,20 @@ import { SitePage } from '@/components/SitePage';
 import { InstLogo, MtiTag, Seats, Verified } from '@/components/courses/ui';
 import { getUpcomingBatch } from '@/lib/catalog';
 import { getSettings } from '@/lib/settings';
-import { waNumber } from '@/lib/booking';
+import { fromTag, waNumber } from '@/lib/booking';
+import { currentSeafarer } from '@/docklock/server/session';
 import { feeText, fmtDate } from '@/lib/utils';
 import { BookingForm } from './BookingForm';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Book a seat · Marine Consultancy Services', robots: { index: false } };
 
-export default async function BookSeat({ params }: { params: { id: string } }) {
-  const [b, s] = await Promise.all([getUpcomingBatch(params.id), getSettings()]);
+export default async function BookSeat({ params, searchParams }: { params: { id: string }; searchParams: Record<string, string | string[] | undefined> }) {
+  const [b, s, me] = await Promise.all([getUpcomingBatch(params.id), getSettings(), currentSeafarer()]);
   if (!b) notFound();
+  // A seafarer signed in to DockLock does not retype what their profile already has.
+  const prefill = me?.profile ? { name: me.profile.fullName, phone: me.profile.phone ?? '', rank: me.profile.rank ?? '', email: me.email } : null;
+  const from = fromTag(searchParams.from);
   const o = b.offering;
   const full = b.seatsLeft <= 0;
   const facts = [[CalendarDays, 'Batch starts', fmtDate(b.startDate)], [Clock, 'Duration', o.course.duration], [MapPin, 'City', `${o.institute.city}, ${o.institute.state}`], [Wallet, 'Course fee', feeText(o.fee)]] as const;
@@ -26,9 +30,9 @@ export default async function BookSeat({ params }: { params: { id: string } }) {
             <div className="rounded-lg border border-line bg-white p-8 text-center shadow-sm">
               <h2 className="text-xl font-extrabold text-navy-900">This batch is full</h2>
               <p className="mt-2 text-ink-muted">Pick another date, or ask us and we will tell you when the next batch opens.</p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2"><a href={`/batches?course=${o.course.slug}`} className="btn btn-accent">See other dates</a><a href={`/enquire?type=COURSE&offering=${o.id}`} className="btn btn-outline">Ask for next date</a></div>
+              <div className="mt-5 flex flex-wrap justify-center gap-2"><a href={`/batches?course=${o.course.slug}${from ? `&from=${from}` : ''}`} className="btn btn-accent">See other dates</a><a href={`/enquire?type=COURSE&offering=${o.id}${from ? `&from=${from}` : ''}`} className="btn btn-outline">Ask for next date</a></div>
             </div>
-          ) : <BookingForm batchId={b.id} summary={`${o.course.title} at ${o.institute.name}, ${o.institute.city}\nBatch: ${fmtDate(b.startDate)}`} whatsapp={waNumber(s.contact_whatsapp)} />}
+          ) : <BookingForm batchId={b.id} summary={`${o.course.title} at ${o.institute.name}, ${o.institute.city}\nBatch: ${fmtDate(b.startDate)}`} whatsapp={waNumber(s.contact_whatsapp)} from={from} prefill={prefill} />}
         </div>
         <aside className="order-first lg:order-2 lg:self-start">
           <div className="rounded-lg border border-line bg-white p-6 shadow-sm">

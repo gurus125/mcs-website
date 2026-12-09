@@ -6,7 +6,7 @@ import { db, schema } from '@/db';
 import { rateLimited } from '@/lib/ratelimit';
 import { alertStaff } from '@/lib/staffAlerts';
 import { getUpcomingBatch } from '@/lib/catalog';
-import { bookingRef } from '@/lib/booking';
+import { bookingRef, sourceOf } from '@/lib/booking';
 
 export type BookingState = { ok?: { ref: string; name: string }; error?: string } | null;
 
@@ -46,7 +46,7 @@ export async function requestSeat(batchId: string, _: BookingState, fd: FormData
     if (await db.query.bookings.findFirst({ where: eq(B.ref, ref), columns: { id: true } })) continue;
     const [row] = await db.insert(B).values({
       ref, batchId: b.id, offeringId: o.id, courseTitle: o.course.title, courseCode: o.course.code, instituteName: o.institute.name, instituteCity: o.institute.city,
-      batchDate: b.startDate, fee: o.fee, name: v.name, phone: v.phone, email: v.email || null, rank: v.rank || null, message: v.message || null,
+      batchDate: b.startDate, fee: o.fee, source: sourceOf(fd.get('from')), name: v.name, phone: v.phone, email: v.email || null, rank: v.rank || null, message: v.message || null,
     }).returning({ id: B.id });
     await alertStaff({ id: row.id, type: 'BOOKING', name: v.name, phone: v.phone, about: `${o.course.code} at ${o.institute.name}, ${o.institute.city} (${ref})` });
     return { ok: { ref, name: v.name } };

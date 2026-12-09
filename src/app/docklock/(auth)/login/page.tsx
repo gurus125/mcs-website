@@ -7,7 +7,7 @@ import { loginAction } from '../actions';
 
 export const metadata: Metadata = { title: 'Sign in · DockLock' };
 
-export default async function LoginPage({ searchParams }: { searchParams: { next?: string; signedout?: string; deleted?: string } }) {
+export default async function LoginPage({ searchParams }: { searchParams: { next?: string; signedout?: string; deleted?: string; verified?: string } }) {
   if (await currentSeafarer()) redirect('/docklock/app');
   return (
     <>
@@ -15,6 +15,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { next
       <p className="mb-6 mt-1 text-dl-muted">Your seafarer document wallet.</p>
       {searchParams.signedout && <div className="mb-4"><Notice tone="ok">You have signed out.</Notice></div>}
       {searchParams.deleted && <div className="mb-4"><Notice tone="ok">Your account and all your documents were deleted.</Notice></div>}
+      {searchParams.verified && <div className="mb-4"><Notice tone="ok">Your email is confirmed. Sign in to open your wallet.</Notice></div>}
       <DlForm action={loginAction}>
         <input type="hidden" name="next" value={searchParams.next ?? ''} />
         <DlInput label="Email" name="email" type="email" required autoComplete="username" />

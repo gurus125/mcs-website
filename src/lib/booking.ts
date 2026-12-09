@@ -17,6 +17,16 @@ export const BOOKING_NEXT: Record<BookingStatus, string> = {
 /** Commission counts as earned only once money has changed hands. */
 export const EARNING: BookingStatus[] = ['PAID', 'ATTENDED'];
 
+/** Where a booking came from, so you can see whether DockLock reminders bring bookings. */
+export const BOOKING_SOURCE = ['WEBSITE', 'DOCKLOCK', 'REMINDER'] as const;
+export type BookingSource = (typeof BOOKING_SOURCE)[number];
+export const SOURCE_LABEL: Record<BookingSource, string> = { WEBSITE: 'Website', DOCKLOCK: 'DockLock wallet', REMINDER: 'DockLock reminder email' };
+
+/** The `from` tag DockLock adds to its links into the batch calendar; anything else is dropped. */
+export type FromTag = 'docklock' | 'reminder';
+export const fromTag = (v: unknown): FromTag | undefined => (v === 'docklock' || v === 'reminder' ? v : undefined);
+export const sourceOf = (v: unknown): BookingSource => (v === 'docklock' ? 'DOCKLOCK' : v === 'reminder' ? 'REMINDER' : 'WEBSITE');
+
 // No 0/O, 1/I/L: the code is read out over the phone.
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export function bookingRef(rand: (n: number) => number = (n) => Math.floor(Math.random() * n)) {

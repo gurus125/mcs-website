@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { db, schema } from '@/db';
 import { randomToken, sha256 } from './crypto';
+import { emailConfigured } from './mailer';
 import { DL_BASE } from '../config';
 
 export const DL_COOKIE = 'dl_session';
@@ -37,7 +38,7 @@ export const currentSeafarer = cache(async () => {
   const token = cookies().get(DL_COOKIE)?.value;
   if (!token || token.length > 100) return null;
   const row = await db
-    .select({ id: schema.dlUsers.id, email: schema.dlUsers.email, profile: schema.dlProfiles })
+    .select({ id: schema.dlUsers.id, email: schema.dlUsers.email, emailVerifiedAt: schema.dlUsers.emailVerifiedAt, profile: schema.dlProfiles })
     .from(schema.dlSessions)
     .innerJoin(schema.dlUsers, eq(schema.dlUsers.id, schema.dlSessions.userId))
     .leftJoin(schema.dlProfiles, eq(schema.dlProfiles.userId, schema.dlUsers.id))
@@ -48,10 +49,17 @@ export const currentSeafarer = cache(async () => {
 
 export type Seafarer = NonNullable<Awaited<ReturnType<typeof currentSeafarer>>>;
 
-/** For pages/actions that need a signed-in seafarer. Redirects to login otherwise. */
+/**
+ * True while an account still has to confirm its email address before the wallet opens. Only a site that can
+ * send email asks for this: without an email provider nobody could confirm, so DockLock works as before.
+ */
+export const needsEmailVerification = (s: { emailVerifiedAt: Date | null }) => emailConfigured() && !s.emailVerifiedAt;
+
+/** For pages/actions that need a signed-in seafarer with a confirmed email. Redirects to login or the confirm page otherwise. */
 export async function requireSeafarer(opts: { allowNotOnboarded?: boolean } = {}) {
   const s = await currentSeafarer();
   if (!s) redirect(`${DL_BASE}/login`);
+  if (needsEmailVerification(s)) redirect(`${DL_BASE}/verify-email`);
   if (!opts.allowNotOnboarded && !s.profile?.onboardedAt) redirect(`${DL_BASE}/onboarding`);
   return s;
 }

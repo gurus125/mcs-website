@@ -1,6 +1,7 @@
 // Marine Consultancy Services — database schema (Drizzle ORM, SQLite / libSQL).
 import { sql, relations } from 'drizzle-orm';
 import { sqliteTable, text, integer, real, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
+import { BOOKING_SOURCE, BOOKING_STATUS } from '../lib/booking';
 
 const id = () => text('id').primaryKey().$defaultFn(() => crypto.randomUUID());
 const created = () => integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(unixepoch())`);
@@ -169,7 +170,6 @@ export const enquiries = sqliteTable('enquiries', {
 }, (t) => ({ i: index('enquiry_status').on(t.status) }));
 
 /** A seat request for one batch. Course, institute, date and fee are copied in so the record survives later edits. */
-export const BOOKING_STATUSES = ['REQUESTED', 'CONFIRMED', 'PAID', 'ATTENDED', 'CANCELLED'] as const;
 export const bookings = sqliteTable('bookings', {
   id: id(),
   /** Short code the seafarer can quote on the phone or WhatsApp, e.g. MCS-7KQ2MX. */
@@ -188,7 +188,9 @@ export const bookings = sqliteTable('bookings', {
   email: text('email'),
   rank: text('rank'),
   message: text('message'),
-  status: text('status', { enum: BOOKING_STATUSES }).notNull().default('REQUESTED'),
+  status: text('status', { enum: BOOKING_STATUS }).notNull().default('REQUESTED'),
+  /** WEBSITE, or DOCKLOCK / REMINDER when the seafarer came from the wallet or an expiry reminder email. */
+  source: text('source', { enum: BOOKING_SOURCE }).notNull().default('WEBSITE'),
   amountPaid: integer('amount_paid'),
   commission: integer('commission'),
   notes: text('notes'),
@@ -305,6 +307,17 @@ export const dlPasswordResets = sqliteTable('dl_password_resets', {
   usedAt: integer('used_at', { mode: 'timestamp' }),
   createdAt: created(),
 }, (t) => ({ u: index('dl_resets_user').on(t.userId) }));
+
+/** Email confirmation links: single use, 24 hours, only the SHA-256 hash is stored. Each link is tied to the address it was sent to. */
+export const dlEmailVerifications = sqliteTable('dl_email_verifications', {
+  id: id(),
+  userId: text('user_id').notNull().references(() => dlUsers.id, { onDelete: 'cascade' }),
+  tokenHash: text('token_hash').notNull().unique(),
+  email: text('email').notNull(),
+  expiresAt: integer('expires_at', { mode: 'timestamp' }).notNull(),
+  usedAt: integer('used_at', { mode: 'timestamp' }),
+  createdAt: created(),
+}, (t) => ({ u: index('dl_email_verifications_user').on(t.userId) }));
 
 export const dlDocuments = sqliteTable('dl_documents', {
   id: id(),

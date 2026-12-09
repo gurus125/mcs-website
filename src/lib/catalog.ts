@@ -83,22 +83,34 @@ export async function getOfferingsByIds(ids: string[]) {
 }
 
 /* ───────── batch calendar ───────── */
-export type BatchFilters = { course?: string; city?: string; month?: string; available?: boolean };
+/** `courses` holds course slugs; a batch matches when its course is any of them. */
+export type BatchFilters = { courses?: string[]; city?: string; month?: string; available?: boolean };
 
 /** Every upcoming batch across all institutes, soonest first. */
-export async function upcomingBatches(f: BatchFilters = {}) {
-  let list = (await allOfferings()).flatMap(({ upcoming, next: _next, ...o }) => upcoming.map((b) => ({ ...b, offering: o })));
-  if (f.course) list = list.filter((b) => b.offering.course.slug === f.course);
+export async function upcomingBatches() {
+  return (await allOfferings()).flatMap(({ upcoming, next: _next, ...o }) => upcoming.map((b) => ({ ...b, offering: o })))
+    .sort((a, b) => a.startDate.getTime() - b.startDate.getTime() || (a.offering.fee ?? Infinity) - (b.offering.fee ?? Infinity));
+}
+export type BatchRow = Awaited<ReturnType<typeof upcomingBatches>>[number];
+
+export function filterBatches(list: BatchRow[], f: BatchFilters) {
+  if (f.courses?.length) list = list.filter((b) => f.courses!.includes(b.offering.course.slug));
   if (f.city) list = list.filter((b) => b.offering.institute.city.toLowerCase() === f.city!.toLowerCase());
   if (f.month && /^\d{4}-\d{2}$/.test(f.month)) list = list.filter((b) => monthKey(b.startDate) === f.month);
   if (f.available) list = list.filter((b) => b.seatsLeft > 0);
-  return list.sort((a, b) => a.startDate.getTime() - b.startDate.getTime() || (a.offering.fee ?? Infinity) - (b.offering.fee ?? Infinity));
+  return list;
 }
-export type BatchRow = Awaited<ReturnType<typeof upcomingBatches>>[number];
 
 /** An upcoming batch at a published institute, or null (past, deleted or unpublished). */
 export async function getUpcomingBatch(id: string) {
   return (await upcomingBatches()).find((b) => b.id === id) ?? null;
+}
+
+/** Published catalogue courses for the given slugs, in the order asked. Unknown slugs are left out. */
+export async function coursesBySlug(slugs: string[]) {
+  if (!slugs.length) return [];
+  const rows = await db.select({ slug: CT.slug, title: CT.title }).from(CT).where(and(inArray(CT.slug, slugs), eq(CT.published, true)));
+  return slugs.map((s) => rows.find((r) => r.slug === s)).filter(Boolean) as { slug: string; title: string }[];
 }
 
 /* ───────── institutes ───────── */

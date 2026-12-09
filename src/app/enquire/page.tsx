@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { asc, eq } from 'drizzle-orm';
 import { Logo } from '@/components/Logo';
 import { db, schema } from '@/db';
+import { fromTag } from '@/lib/booking';
 import { EnquiryForm } from './EnquiryForm';
 
 export const dynamic = 'force-dynamic';
@@ -20,6 +21,10 @@ export default async function EnquirePage({ searchParams }: { searchParams: SP }
   const t = String(searchParams.type || 'GENERAL').toUpperCase();
   const type = (t in TITLES ? t : 'GENERAL') as keyof typeof TITLES;
   const defaults: Record<string, string> = { course: searchParams.q || '', city: searchParams.city && !searchParams.city.startsWith('Any') ? searchParams.city : '', month: searchParams.month || '', budget: searchParams.budget && !searchParams.budget.startsWith('Any') ? searchParams.budget : '' };
+
+  // "Ask for dates" in DockLock lands here when no batch is listed: staff see where the request came from.
+  const from = type === 'COURSE' ? fromTag(searchParams.from) : undefined;
+  if (from) defaults.topic = from === 'reminder' ? 'Renewal dates wanted (from a DockLock reminder email)' : 'Renewal dates wanted (from the DockLock wallet)';
 
   let courseTypeId: string | undefined;
   let jobId: string | undefined;

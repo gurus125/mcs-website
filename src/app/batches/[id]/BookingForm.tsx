@@ -12,8 +12,13 @@ function Submit() {
   return <button type="submit" disabled={pending} className="btn btn-accent btn-lg w-full disabled:opacity-60"><Ticket size={18} aria-hidden />{pending ? 'Sending…' : 'Request this seat'}</button>;
 }
 
-/** `summary` is the one-line "course at institute, date" used in the WhatsApp message; `whatsapp` is the office number (digits) or ''. */
-export function BookingForm({ batchId, summary, whatsapp }: { batchId: string; summary: string; whatsapp: string }) {
+type Prefill = { name: string; phone: string; rank: string; email: string };
+
+/**
+ * `summary` is the one-line "course at institute, date" used in the WhatsApp message; `whatsapp` is the office number (digits) or ''.
+ * `from` says the visitor came from DockLock or a reminder email; `prefill` is their DockLock profile when they are signed in.
+ */
+export function BookingForm({ batchId, summary, whatsapp, from, prefill }: { batchId: string; summary: string; whatsapp: string; from?: string; prefill?: Prefill | null }) {
   const [state, action] = useFormState<BookingState, FormData>(requestSeat.bind(null, batchId), null);
   if (state?.ok) {
     const text = `Hello, I requested a seat on your website.\nRef: ${state.ok.ref}\n${summary}\nName: ${state.ok.name}`;
@@ -30,7 +35,7 @@ export function BookingForm({ batchId, summary, whatsapp }: { batchId: string; s
         </ol>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           {whatsapp && <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className="btn bg-[#1FA855] text-white hover:bg-[#178A45]"><MessageCircle size={18} aria-hidden />Send on WhatsApp for a faster reply</a>}
-          <a href="/batches" className="btn btn-outline">Back to batch calendar</a>
+          {prefill ? <a href="/docklock/app/expiry" className="btn btn-outline">Back to my wallet</a> : <a href="/batches" className="btn btn-outline">Back to batch calendar</a>}
         </div>
       </div>
     );
@@ -38,12 +43,14 @@ export function BookingForm({ batchId, summary, whatsapp }: { batchId: string; s
   return (
     <form action={action} className="grid gap-4 rounded-lg border border-line bg-white p-6 shadow-sm min-[641px]:p-8">
       <h2 className="text-xl font-extrabold text-navy-900">Your details</h2>
+      {prefill && <p className="-mt-2 text-sm text-ink-muted">Filled in from your DockLock profile. Change anything that is not right.</p>}
+      {from && <input type="hidden" name="from" value={from} />}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="grid gap-4 min-[641px]:grid-cols-2">
-        <label className="block"><span className={lbl}>Full name <span className="text-danger">*</span></span><input name="name" required autoComplete="name" className={input} /></label>
-        <label className="block"><span className={lbl}>Mobile number <span className="text-danger">*</span></span><input name="phone" required inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" className={input} /></label>
-        <label className="block"><span className={lbl}>Current rank</span><input name="rank" list="rank-options" maxLength={80} placeholder="e.g. Second Officer" className={input} /><datalist id="rank-options">{RANKS.map((r) => <option key={r} value={r} />)}</datalist></label>
-        <label className="block"><span className={lbl}>Email (optional)</span><input name="email" type="email" autoComplete="email" className={input} /></label>
+        <label className="block"><span className={lbl}>Full name <span className="text-danger">*</span></span><input name="name" required autoComplete="name" defaultValue={prefill?.name} className={input} /></label>
+        <label className="block"><span className={lbl}>Mobile number <span className="text-danger">*</span></span><input name="phone" required inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" defaultValue={prefill?.phone} className={input} /></label>
+        <label className="block"><span className={lbl}>Current rank</span><input name="rank" list="rank-options" maxLength={80} placeholder="e.g. Second Officer" defaultValue={prefill?.rank} className={input} /><datalist id="rank-options">{RANKS.map((r) => <option key={r} value={r} />)}</datalist></label>
+        <label className="block"><span className={lbl}>Email (optional)</span><input name="email" type="email" autoComplete="email" defaultValue={prefill?.email} className={input} /></label>
       </div>
       <label className="block"><span className={lbl}>Anything we should know? (optional)</span><textarea name="message" rows={3} maxLength={1000} className={`${input} h-auto py-3`} placeholder="e.g. INDoS number, joining date, hostel needed" /></label>
       {state?.error && <p role="alert" className="rounded-md bg-danger-bg px-4 py-3 text-sm font-bold text-danger">{state.error}</p>}

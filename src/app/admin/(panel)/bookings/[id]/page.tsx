@@ -5,7 +5,7 @@ import { db, schema } from '@/db';
 import { requireUser } from '@/lib/auth';
 import { Badge, Card, Input, PageHeader, Select, Textarea, btn } from '@/components/admin/fields';
 import { ActionForm, ConfirmButton, SubmitButton } from '@/components/admin/form';
-import { BOOKING_LABEL, BOOKING_NEXT, BOOKING_STATUS, BOOKING_TONE, waLink } from '@/lib/booking';
+import { BOOKING_LABEL, BOOKING_NEXT, BOOKING_STATUS, BOOKING_TONE, SOURCE_LABEL, waLink } from '@/lib/booking';
 import { feeText, fmtDate } from '@/lib/utils';
 import { deleteBooking, updateBooking } from '../actions';
 
@@ -19,7 +19,7 @@ export default async function BookingPage({ params }: { params: { id: string } }
   const wa = waLink(b.phone, `Hello ${b.name.split(' ')[0]}, this is Marine Consultancy Services about your seat request ${b.ref}: ${where}.`);
   const rows: [string, React.ReactNode][] = [
     ['Course', `${b.courseTitle} (${b.courseCode})`], ['Institute', `${b.instituteName}, ${b.instituteCity}`], ['Batch starts', fmtDate(b.batchDate)], ['Fee when requested', feeText(b.fee)],
-    ['Rank', b.rank || '—'], ['Requested', fmtDate(b.createdAt)],
+    ['Rank', b.rank || '—'], ['Requested', fmtDate(b.createdAt)], ['Came from', SOURCE_LABEL[b.source]],
   ];
   return (
     <>
