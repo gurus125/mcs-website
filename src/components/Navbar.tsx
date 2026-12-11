@@ -31,6 +31,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
       {open && (
         <div className="absolute inset-x-0 top-[72px] grid gap-1 bg-white px-4 pb-5 pt-2 shadow-md xl:hidden">
           {links.map(([l, h]) => <a key={l} href={h} onClick={() => setOpen(false)} className={`rounded-xl p-3.5 font-bold hover:bg-ocean-50 ${isActive(h) ? 'bg-ocean-50 text-ocean-600' : 'text-navy-900'}`}>{l}</a>)}
+          <a href="/for-institutes" onClick={() => setOpen(false)} className={`rounded-xl p-3.5 text-sm font-bold hover:bg-ocean-50 ${isActive('/for-institutes') ? 'bg-ocean-50 text-ocean-600' : 'text-ink-muted'}`}>For training institutes</a>
           <div className="mt-2 flex gap-3"><a href="/docklock" className="btn flex-1 bg-[#0E7490] text-white hover:bg-[#155E75]"><LockKeyhole size={16} aria-hidden />DockLock</a><a href="/contact" className="btn btn-accent flex-1">Get Started</a></div>
         </div>
       )}

@@ -1,5 +1,5 @@
 import { count, desc, eq } from 'drizzle-orm';
-import { BookOpen, Briefcase, Building2, Inbox, Star, Ticket } from 'lucide-react';
+import { Briefcase, Building2, Handshake, Inbox, Star, Ticket } from 'lucide-react';
 import { db, schema } from '@/db';
 import { requireUser } from '@/lib/auth';
 import { Badge, Card, PageHeader, Table } from '@/components/admin/fields';
@@ -8,9 +8,9 @@ import { TYPE_LABEL, STATUS_TONE } from './enquiries/meta';
 
 export default async function Dashboard({ searchParams }: { searchParams: { denied?: string } }) {
   const user = await requireUser();
-  const c = async (t: typeof schema.jobs | typeof schema.institutes | typeof schema.courseTypes) => (await db.select({ n: count() }).from(t))[0].n;
-  const [jobs, insts, courses, [{ n: newEnq }]] = await Promise.all([
-    c(schema.jobs), c(schema.institutes), c(schema.courseTypes),
+  const c = async (t: typeof schema.jobs | typeof schema.institutes) => (await db.select({ n: count() }).from(t))[0].n;
+  const [jobs, insts, [{ n: pendingPartners }], [{ n: newEnq }]] = await Promise.all([
+    c(schema.jobs), c(schema.institutes), db.select({ n: count() }).from(schema.partnerAccounts).where(eq(schema.partnerAccounts.status, 'PENDING')),
     db.select({ n: count() }).from(schema.enquiries).where(eq(schema.enquiries.status, 'NEW')),
   ]);
   const [{ n: pendingReviews }] = await db.select({ n: count() }).from(schema.reviews).where(eq(schema.reviews.status, 'PENDING'));
@@ -19,7 +19,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { deni
   const stats = [
     ['New enquiries', newEnq, Inbox, '/admin/enquiries?status=NEW'],
     ['Seat bookings to confirm', newBookings, Ticket, '/admin/bookings?status=REQUESTED'],
-    ['Catalogue courses', courses, BookOpen, '/admin/courses'],
+    ['Institutes to approve', pendingPartners, Handshake, '/admin/partners'],
     ['Institutes', insts, Building2, '/admin/institutes'],
     ['Jobs', jobs, Briefcase, '/admin/jobs'],
     ['Reviews to approve', pendingReviews, Star, '/admin/reviews'],

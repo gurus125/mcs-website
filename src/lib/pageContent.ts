@@ -49,13 +49,41 @@ export const CONTENT_FIELDS = [
     { title: 'Are fees fixed?', text: 'Authority fees are set by the government. Our service fee is quoted up front after a free first review.' },
   ]) },
 
+  { key: 'content_partner_title', page: 'For Institutes', label: 'Page heading', kind: 'text', def: 'Fill your batches with seafarers who are ready to book.' },
+  { key: 'content_partner_intro', page: 'For Institutes', label: 'Introduction', kind: 'textarea', def: 'Seafarers come to us to compare courses, check batch dates and renew certificates before they expire. List your institute and we send them to your batches as seat requests, follow up with them, and collect the fee.' },
+  { key: 'content_partner_benefits', page: 'For Institutes', label: 'How we fill your seats (benefits)', kind: 'pairs', def: JSON.stringify([
+    { title: 'Seafarers who need the course now', text: 'DockLock, our free certificate wallet, reminds seafarers before a certificate expires and links them straight to refresher batches. Yours are there when you list them.' },
+    { title: 'Your batches on one calendar', text: 'Every listed batch appears on our batch calendar and course pages with its date, fee and seats open, next to the institutes a seafarer is comparing.' },
+    { title: 'Seat requests, not cold enquiries', text: 'A seafarer picks your batch and asks for a seat. You get an email and answer in one click: hold a seat, or tell us the batch is full.' },
+    { title: 'We do the chasing', text: 'We call the seafarer, answer their questions, help with documents and collect the fee. You receive a paid admission with the student’s contact details.' },
+    { title: 'You stay in control', text: 'You set fees, batch dates and seats open from your own portal. Changes show on the website straight away.' },
+    { title: 'A page seafarers trust', text: 'Your MTI number, a Verified badge once we have checked your approval, and student reviews we check before they appear.' },
+  ]) },
+  { key: 'content_partner_steps', page: 'For Institutes', label: 'How it works (steps)', kind: 'pairs', def: JSON.stringify([
+    { title: 'Register free', text: 'Takes about five minutes: your MTI number, the courses you run and who answers seat requests.' },
+    { title: 'We check your institute', text: 'We confirm your MTI number and call the institute on its official number before anything goes live.' },
+    { title: 'List fees and batch dates', text: 'From your partner portal. Seafarers can request a seat as soon as a batch is listed.' },
+    { title: 'Answer seat requests', text: 'Hold a seat in one click. We collect the fee from the seafarer.' },
+    { title: 'Receive paid admissions', text: 'Once the fee is paid you see the student’s phone and email to complete admission.' },
+  ]) },
+  { key: 'content_partner_terms', page: 'For Institutes', label: 'What it costs', kind: 'textarea', def: 'Registering, listing your courses and receiving seat requests is free.\n\nWe earn a commission only on seats that are filled and paid through us. The rate is agreed with you in writing before your first booking.\n\nNo minimum number of seats and no lock-in: hide a course or close your account whenever you like.' },
+  { key: 'content_partner_faqs', page: 'For Institutes', label: 'Frequently asked questions', kind: 'pairs', def: JSON.stringify([
+    { title: 'Who can register?', text: 'Maritime training institutes approved by DG Shipping, with an MTI number. The person registering should work at the institute, usually in admissions.' },
+    { title: 'Our institute is already on your website. Do we register again?', text: 'Yes, with the same MTI number. After checking, we link your account to your existing page, so you keep its reviews.' },
+    { title: 'Do you share the seafarer’s contact details with us?', text: 'You see the seafarer’s name, rank, course and batch as soon as they ask for a seat. Their phone and email are shared once the fee is paid. Until then we handle the follow-up.' },
+    { title: 'Who sets the fee?', text: 'You do. The fee you enter is what seafarers see, marked as coming from your institute with the date you set it.' },
+    { title: 'What if the batch fills up?', text: 'Lower the seats open in your portal, or press Batch is full on a request. We offer the seafarer another date.' },
+    { title: 'Can we stop?', text: 'Yes. Hide any course from your portal at any time, or ask us to close your account.' },
+  ]) },
+
   { key: 'content_contact_intro', page: 'Contact', label: 'Introduction', kind: 'textarea', def: 'Questions about a course, a job, registering a vessel or listing your institute? Send us a message and we usually reply within one working day.' },
   { key: 'content_office_hours', page: 'Contact', label: 'Office hours', kind: 'text', def: 'Monday to Saturday, 9:30 am to 6:00 pm IST' },
 
   { key: 'content_privacy', page: 'Legal', label: 'Privacy Policy', kind: 'textarea', def: [
     'This policy explains what personal information Marine Consultancy Services ("we") collects through this website and DockLock, and how it is used.',
     '## Information we collect', 'Enquiries and applications: your name, phone number, email (optional), your message, and any CV you upload. Reviews: your name, optional email and review text. DockLock accounts: your email, name, optional phone, rank, department and photo, and the documents you upload.',
-    '## How we use it', 'To answer your enquiry, pass a job application to the employer you applied to, publish reviews after checking them, and run your DockLock wallet. We do not sell your information.',
+    '## How we use it', 'To answer your enquiry, pass a job application to the employer you applied to, arrange a seat you request, publish reviews after checking them, and run your DockLock wallet. We do not sell your information.',
+    '## Seat requests', 'When you request a seat, we share your name, rank, course and batch with the institute so it can hold the seat. Your phone number and email are shared with the institute only once the fee is paid, so it can complete your admission. Your DockLock documents are never shared with institutes unless you send them a share link yourself.',
     '## DockLock documents', 'Documents are stored privately and are visible only to you, and to anyone holding a share link you create, until it expires or you turn it off. You can delete any document, or your whole account, at any time.',
     '## Cookies', 'We use only the cookies needed to keep you signed in. We do not use advertising cookies.',
     '## How long we keep data', 'Enquiries are kept while we are handling them and for our records afterwards. DockLock data is kept until you delete it or your account.',

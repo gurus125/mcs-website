@@ -24,6 +24,7 @@ export default async function EditInstitute({ params, searchParams }: { params: 
   const photos = await db.select().from(schema.institutePhotos).where(eq(schema.institutePhotos.instituteId, i.id)).orderBy(asc(schema.institutePhotos.sortOrder), asc(schema.institutePhotos.createdAt));
   const rating = (await ratingsByInstitute([i.id])).get(i.id);
   const [{ pending }] = await db.select({ pending: sql<number>`count(*)` }).from(schema.reviews).where(and(eq(schema.reviews.instituteId, i.id), eq(schema.reviews.status, 'PENDING')));
+  const partners = await db.select({ id: schema.partnerAccounts.id, name: schema.partnerAccounts.name, status: schema.partnerAccounts.status }).from(schema.partnerAccounts).where(eq(schema.partnerAccounts.instituteId, i.id));
   return (
     <>
       <PageHeader title={i.name} sub={`Last updated ${fmtDate(i.updatedAt)}${i.updatedBy ? ` by ${i.updatedBy}` : ''}`}>
@@ -34,6 +35,7 @@ export default async function EditInstitute({ params, searchParams }: { params: 
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-white px-5 py-3 text-sm shadow-sm">
           <span className="font-bold text-navy-900">{rating ? `★ ${rating.rating.toFixed(1)} from ${rating.count} approved review${rating.count === 1 ? '' : 's'}` : 'No approved reviews yet'}</span>
           {pending > 0 && <a href={`/admin/reviews?status=PENDING&institute=${i.id}`}><Badge tone="amber">{pending} waiting for approval</Badge></a>}
+          {partners.map((p) => <a key={p.id} href={`/admin/partners/${p.id}`} title="Institute partner account"><Badge tone={p.status === 'APPROVED' ? 'blue' : 'grey'}>Partner account: {p.name}{p.status === 'APPROVED' ? '' : ` (${p.status.toLowerCase()})`}</Badge></a>)}
           {i.published && <a href={`/institutes/${i.slug}`} target="_blank" className="ml-auto font-bold text-ocean-600">View public page ↗</a>}
         </div>
         <Card title="Courses offered">

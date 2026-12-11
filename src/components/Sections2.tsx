@@ -218,7 +218,7 @@ export function Footer({ s }: { s: Settings }) {
           <div><Logo light /><p className="mt-4 max-w-[320px] text-sm leading-[22px]">One desk for Merchant Navy training, offshore and onshore jobs, and ship registration across India.</p>
             {socials.length > 0 && <div className="mt-5 flex gap-2.5">{socials.map(([Icon, url, name]) => <a key={name} href={url} aria-label={name} target="_blank" rel="noreferrer" className="grid h-10 w-10 place-items-center rounded-full border border-navy-700 text-white transition hover:bg-navy-700"><Icon size={18} /></a>)}</div>}</div>
           {col('Services', [['Marine courses', '/courses'], ['Batch calendar', '/batches'], ['Institutes', '/institutes'], ['Maritime jobs', '/jobs'], ['Ship registration', '/ship-registration'], ['Flag services', '/ship-registration#flag'], ['DockLock document wallet', '/docklock']])}
-          {col('Company', [['About Us', '/about'], ['Contact', '/contact'], ['List your institute', '/contact?topic=institute'], ['Post a job', '/contact?topic=job'], ['Privacy Policy', '/privacy'], ['Terms of Use', '/terms'], ['Staff login', '/admin']])}
+          {col('Company', [['About Us', '/about'], ['Contact', '/contact'], ['For institutes', '/for-institutes'], ['Post a job', '/contact?topic=job'], ['Privacy Policy', '/privacy'], ['Terms of Use', '/terms'], ['Staff login', '/admin']])}
           <div><h4 className="mb-4 text-sm font-bold tracking-[0.4px] text-white">Contact</h4>
             <ul className="grid gap-2.5 text-sm">
               {s.contact_phone && <li className="flex gap-2"><Phone size={16} className="mt-0.5 shrink-0" aria-hidden /><a href={`tel:${s.contact_phone.replace(/\s/g, '')}`} className="hover:text-white">{s.contact_phone}</a></li>}

@@ -35,7 +35,7 @@ export function ConfirmButton({ action, label = 'Delete', confirmText = 'Delete 
 }
 
 /** Upload a photo (JPG/PNG/WebP, max 5 MB) or paste an image URL. Submits as a hidden field. */
-export function ImageField({ name, label, defaultValue, hint }: { name: string; label: string; defaultValue?: string | null; hint?: string }) {
+export function ImageField({ name, label, defaultValue, hint, endpoint = '/api/admin/upload' }: { name: string; label: string; defaultValue?: string | null; hint?: string; endpoint?: string }) {
   const [url, setUrl] = useState(defaultValue ?? '');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -46,7 +46,7 @@ export function ImageField({ name, label, defaultValue, hint }: { name: string; 
     setErr(''); setBusy(true);
     try {
       const fd = new FormData(); fd.append('file', f);
-      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const res = await fetch(endpoint, { method: 'POST', body: fd });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error || 'Upload failed');
       setUrl(j.url);

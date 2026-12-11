@@ -5,7 +5,7 @@ import { ActionForm, SubmitButton } from '@/components/admin/form';
 import { PairsEditor } from '@/components/admin/PairsEditor';
 import { saveContent } from './actions';
 
-const PAGES = [['Homepage', '/'], ['About Us', '/about'], ['Ship Registration', '/ship-registration'], ['Contact', '/contact'], ['Legal', '/privacy']] as const;
+const PAGES = [['Homepage', '/'], ['About Us', '/about'], ['Ship Registration', '/ship-registration'], ['For Institutes', '/for-institutes'], ['Contact', '/contact'], ['Legal', '/privacy']] as const;
 
 export default async function ContentPage({ searchParams }: { searchParams: { page?: string } }) {
   await requireUser();

@@ -32,6 +32,9 @@ npm run seed-demo
 | `/batches/<id>` | "Book this seat" form for one batch (name, mobile, rank). No payment is taken. The visitor gets a reference such as `MCS-7KQ2MX` and, if a WhatsApp number is saved under Site photos & contact, a button that opens WhatsApp with the booking details already typed. A seafarer signed in to DockLock finds the form already filled in from their profile. |
 | `/institutes`, `/institutes/<slug>` | Institute list and profile with gallery, courses, batches and student reviews (anyone can write one; it appears only after staff approve it). |
 | `/jobs`, `/jobs/<slug>` | Job list (offshore/onshore) and detail with an apply form: CV upload (PDF/Word, 5 MB) and/or a DockLock share link. |
+| `/for-institutes` | "Partner with us" page for training institutes: how we fill their seats, how it works, what it costs, FAQs. Text editable under **Page content → For Institutes**. |
+| `/partners/register`, `/partners/login` | Institute registration (free) and partner sign-in. Nothing a new institute sends goes live until staff approve it. |
+| `/partners` … | The **institute partner portal** (see below). |
 | `/ship-registration`, `/about`, `/contact`, `/privacy`, `/terms` | Text editable in the admin panel under **Page content**. |
 
 `/sitemap.xml` and `/robots.txt` are generated automatically. Set `APP_URL` to your real domain so they (and social-media previews) use the right address.
@@ -60,14 +63,26 @@ Seafarers sign up at `/docklock` (button in the main navbar). See `docs/DOCKLOCK
 - Reminder emails go only to confirmed addresses.
 Run the unit tests with `npm test`.
 
+## Institute partner portal
+Training institutes register at `/partners/register` with their DG Shipping MTI number, the courses they run and a sign-in for the person who answers seat requests (usually admissions). Staff review each registration under **Admin → Institute partners**: check the MTI number, call the institute on its official number, then either create a new institute page from the application or link the account to the page that already exists (registering with an MTI number already on the site is flagged as a claim). Staff can reject with a reason the institute sees, switch an account off, or set a new password after a phone check (there is no self-service password reset).
+
+Once approved, the institute signs in at `/partners/login` and can:
+- **Seat requests**: see every seat request for its batches (name, rank, course, batch) and answer once: **Hold a seat** (the booking becomes Seat confirmed and one seat is taken off the batch) or **Batch is full** (the batch shows as full; staff offer another date). The seafarer's phone, email and note are shown only once the booking is Paid. Approved institutes get an email for each new request.
+- **Courses & batches**: add courses from the catalogue, set fee and details, hide or show a course, add batches (today or later), change seats open, total seats and note, and remove a batch that has no live requests.
+- **Institute profile**: logo, campus photo, about, facilities, phone, email, website, address. Name, city and MTI number stay fixed (staff change them). After the institute saves, its public page says the details came from the institute, with the date.
+- **Overview**: requests waiting, seats held and filled, upcoming batches, a per-course demand table (course enquiries we received in the last 60 days and its own seat requests in the last 90) and a checklist of what is missing from its page.
+
+Every portal page and action checks that the item belongs to the signed-in institute. Partner sign-in is separate from staff and DockLock sign-in.
+
 ## What the admin panel manages
 - **Enquiries**: course enquiries, job applications, ship registration/flag requests and contact messages from the website. Search, page through, export to CSV (opens in Excel), set status, assign to staff, keep notes, call or WhatsApp. Job applications show a **Download CV** button (CVs are stored privately, staff-only) and the applicant's DockLock link if given.
-- **Seat bookings**: seat requests from the batch calendar. Each one moves through Requested → Seat confirmed → Paid → Attended (or Cancelled). Record the fee agreed, the amount paid and your commission; the top of the page totals what has been collected and earned on Paid and Attended bookings. Seats left are **not** reduced automatically: after the institute confirms, update the batch under Institutes. The same person requesting the same batch twice gets their first reference back instead of a duplicate. Each booking shows where it **came from** (website, DockLock wallet, or a DockLock reminder email), and the top of the page counts how many bookings DockLock produced.
-- **New-enquiry email alerts** (also sent for new seat bookings): list staff addresses under Site settings → "Email alerts for new enquiries". Needs email sending set up (`RESEND_API_KEY` + `EMAIL_FROM`, see `docs/DOCKLOCK.md`).
+- **Seat bookings**: seat requests from the batch calendar. Each one moves through Requested → Seat confirmed → Paid → Attended (or Cancelled). Record the fee agreed, the amount paid and your commission; the top of the page totals what has been collected and earned on Paid and Attended bookings. Seats left are **not** reduced automatically when staff confirm a seat: update the batch under Institutes. (When a partner institute presses Hold a seat in its portal, the seat is taken off automatically and the booking shows "Held by the institute".) The same person requesting the same batch twice gets their first reference back instead of a duplicate. Each booking shows where it **came from** (website, DockLock wallet, or a DockLock reminder email), and the top of the page counts how many bookings DockLock produced.
+- **Institute partners**: registrations from training institutes, waiting for review, approved, not approved or switched off (see *Institute partner portal* above).
+- **New-enquiry email alerts** (also sent for new seat bookings, institute registrations and institute answers to seat requests): list staff addresses under Site settings → "Email alerts for new enquiries". Needs email sending set up (`RESEND_API_KEY` + `EMAIL_FROM`, see `docs/DOCKLOCK.md`).
 - **Course catalogue**: courses such as DNS, GME, BST, with photo, duration, tag and "show on homepage".
 - **Institutes**: details, logo, cover photo, **photo gallery** (add, reorder, remove), verified badge, and for each institute the courses it offers with fee, eligibility and **batches** (date, seats left).
 - **Reviews**: approve or reject student reviews. An institute's star rating is calculated only from approved reviews (ratings can no longer be typed in by hand; old typed ratings are no longer shown).
-- **Page content**: homepage headline, About Us, Ship Registration services/steps/documents/FAQs, Contact text, Privacy Policy and Terms. Leaving a field empty restores the default text.
+- **Page content**: homepage headline, About Us, Ship Registration services/steps/documents/FAQs, For Institutes (benefits, steps, what it costs, FAQs), Contact text, Privacy Policy and Terms. Leaving a field empty restores the default text.
 - **Jobs**: offshore/onshore posts with company, salary, rotation, flag, certificates, closing date.
 - **Testimonials**.
 - **Site photos & contact** (admins only): homepage photos, phone, email, address, social links.

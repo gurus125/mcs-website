@@ -2,6 +2,7 @@
 import { sql, relations } from 'drizzle-orm';
 import { sqliteTable, text, integer, real, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
 import { BOOKING_SOURCE, BOOKING_STATUS } from '../lib/booking';
+import { INSTITUTE_REPLY, PARTNER_STATUS, type PartnerApplication } from '../lib/partnerRules';
 
 const id = () => text('id').primaryKey().$defaultFn(() => crypto.randomUUID());
 const created = () => integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(unixepoch())`);
@@ -191,6 +192,9 @@ export const bookings = sqliteTable('bookings', {
   status: text('status', { enum: BOOKING_STATUS }).notNull().default('REQUESTED'),
   /** WEBSITE, or DOCKLOCK / REMINDER when the seafarer came from the wallet or an expiry reminder email. */
   source: text('source', { enum: BOOKING_SOURCE }).notNull().default('WEBSITE'),
+  /** The institute's answer from its partner portal: it holds a seat, or the batch is full. null = not answered there. */
+  instituteReply: text('institute_reply', { enum: INSTITUTE_REPLY }),
+  instituteReplyAt: integer('institute_reply_at', { mode: 'timestamp' }),
   amountPaid: integer('amount_paid'),
   commission: integer('commission'),
   notes: text('notes'),
@@ -231,8 +235,45 @@ export const settings = sqliteTable('settings', {
   updatedAt: updated(),
 });
 
+/* ───────── Institute partner portal ─────────
+   Institutes register at /partners/register. Staff approve each one before it can change anything public.
+   Separate from staff `users` and DockLock accounts; every portal query is scoped to the account's institute. */
+export const partnerAccounts = sqliteTable('partner_accounts', {
+  id: id(),
+  email: text('email').notNull().unique(),
+  passwordHash: text('password_hash').notNull(),
+  /** The person who registered, e.g. the admissions officer. */
+  name: text('name').notNull(),
+  designation: text('designation'),
+  phone: text('phone').notNull(),
+  status: text('status', { enum: PARTNER_STATUS }).notNull().default('PENDING'),
+  /** The institute this account manages. Set by staff on approval. */
+  instituteId: text('institute_id').references(() => institutes.id, { onDelete: 'set null' }),
+  /** A listing that already had the MTI number given at registration. Staff confirm it before linking. */
+  claimInstituteId: text('claim_institute_id').references(() => institutes.id, { onDelete: 'set null' }),
+  /** Exactly what was submitted on the registration form. */
+  application: text('application', { mode: 'json' }).$type<PartnerApplication>().notNull(),
+  /** Shown to the institute when an application is not approved. */
+  staffNote: text('staff_note'),
+  reviewedBy: text('reviewed_by'),
+  reviewedAt: integer('reviewed_at', { mode: 'timestamp' }),
+  lastLoginAt: integer('last_login_at', { mode: 'timestamp' }),
+  createdAt: created(),
+  updatedAt: updated(),
+}, (t) => ({ i: index('partner_institute').on(t.instituteId), s: index('partner_status').on(t.status) }));
+
+/** Portal sign-ins: random token in an httpOnly cookie, only its SHA-256 hash stored. */
+export const partnerSessions = sqliteTable('partner_sessions', {
+  id: id(),
+  accountId: text('account_id').notNull().references(() => partnerAccounts.id, { onDelete: 'cascade' }),
+  tokenHash: text('token_hash').notNull().unique(),
+  expiresAt: integer('expires_at', { mode: 'timestamp' }).notNull(),
+  createdAt: created(),
+}, (t) => ({ a: index('partner_sessions_account').on(t.accountId) }));
+
 export const courseTypesRelations = relations(courseTypes, ({ many }) => ({ offerings: many(offerings) }));
-export const institutesRelations = relations(institutes, ({ many }) => ({ offerings: many(offerings) }));
+export const institutesRelations = relations(institutes, ({ many }) => ({ offerings: many(offerings), partners: many(partnerAccounts) }));
+export const partnerAccountsRelations = relations(partnerAccounts, ({ one }) => ({ institute: one(institutes, { fields: [partnerAccounts.instituteId], references: [institutes.id] }) }));
 export const offeringsRelations = relations(offerings, ({ one, many }) => ({
   courseType: one(courseTypes, { fields: [offerings.courseTypeId], references: [courseTypes.id] }),
   institute: one(institutes, { fields: [offerings.instituteId], references: [institutes.id] }),
@@ -262,6 +303,7 @@ export type Job = typeof jobs.$inferSelect;
 export type Testimonial = typeof testimonials.$inferSelect;
 export type Enquiry = typeof enquiries.$inferSelect;
 export type Review = typeof reviews.$inferSelect;
+export type PartnerAccount = typeof partnerAccounts.$inferSelect;
 
 /* ───────────────────────── DockLock: seafarer document wallet ─────────────────────────
    Separate from staff `users`. Every DockLock table carries user_id (directly or via its parent)

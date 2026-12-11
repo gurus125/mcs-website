@@ -62,7 +62,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: SP 
             <td className="whitespace-nowrap px-4 py-3"><a href={`tel:${b.phone}`} className="hover:text-ocean-600">{b.phone}</a></td>
             <td className="max-w-[230px] px-4 py-3"><span className="block truncate">{b.courseCode} · {b.instituteName}</span><span className="block truncate text-xs font-normal text-ink-muted">{b.instituteCity}{b.source !== 'WEBSITE' && <span className="font-bold text-ocean-600" title={`Came from: ${SOURCE_LABEL[b.source]}`}> · {b.source === 'REMINDER' ? 'via reminder email' : 'via DockLock wallet'}</span>}</span></td>
             <td className="whitespace-nowrap px-4 py-3">{fmtDate(b.batchDate)}</td>
-            <td className="whitespace-nowrap px-4 py-3"><Badge tone={BOOKING_TONE[b.status]}>{BOOKING_LABEL[b.status]}</Badge>{b.commission != null && <span className="mt-1 block text-xs font-normal text-ink-muted">{inr(b.commission)} commission</span>}</td>
+            <td className="whitespace-nowrap px-4 py-3"><Badge tone={BOOKING_TONE[b.status]}>{BOOKING_LABEL[b.status]}</Badge>{(b.status === 'REQUESTED' || b.status === 'CONFIRMED') && b.instituteReply && <span className={`mt-1 block text-xs font-bold ${b.instituteReply === 'FULL' ? 'text-[#8A5300]' : 'text-success'}`}>{b.instituteReply === 'FULL' ? 'Institute: batch full' : 'Held by the institute'}</span>}{b.commission != null && <span className="mt-1 block text-xs font-normal text-ink-muted">{inr(b.commission)} commission</span>}</td>
           </tr>
         ))}
       </Table>

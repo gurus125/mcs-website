@@ -55,7 +55,7 @@ export function BookingForm({ batchId, summary, whatsapp, from, prefill }: { bat
       <label className="block"><span className={lbl}>Anything we should know? (optional)</span><textarea name="message" rows={3} maxLength={1000} className={`${input} h-auto py-3`} placeholder="e.g. INDoS number, joining date, hostel needed" /></label>
       {state?.error && <p role="alert" className="rounded-md bg-danger-bg px-4 py-3 text-sm font-bold text-danger">{state.error}</p>}
       <Submit />
-      <p className="text-center text-xs text-ink-muted">No payment now. We use your details only to arrange this seat.</p>
+      <p className="text-center text-xs text-ink-muted">No payment now. We share your name and rank with the institute to hold your seat, and your phone and email only once you have paid.</p>
     </form>
   );
 }

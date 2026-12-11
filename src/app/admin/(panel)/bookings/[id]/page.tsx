@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { asc, eq } from 'drizzle-orm';
+import { and, asc, count, eq } from 'drizzle-orm';
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { db, schema } from '@/db';
 import { requireUser } from '@/lib/auth';
@@ -7,6 +7,7 @@ import { Badge, Card, Input, PageHeader, Select, Textarea, btn } from '@/compone
 import { ActionForm, ConfirmButton, SubmitButton } from '@/components/admin/form';
 import { BOOKING_LABEL, BOOKING_NEXT, BOOKING_STATUS, BOOKING_TONE, SOURCE_LABEL, waLink } from '@/lib/booking';
 import { feeText, fmtDate } from '@/lib/utils';
+import { REPLY_LABEL } from '@/lib/partnerRules';
 import { deleteBooking, updateBooking } from '../actions';
 
 export default async function BookingPage({ params }: { params: { id: string } }) {
@@ -15,6 +16,7 @@ export default async function BookingPage({ params }: { params: { id: string } }
   if (!b) notFound();
   const staff = await db.select({ id: schema.users.id, name: schema.users.name }).from(schema.users).where(eq(schema.users.active, true)).orderBy(asc(schema.users.name));
   const inst = b.offering?.institute;
+  const [{ partners }] = inst ? await db.select({ partners: count() }).from(schema.partnerAccounts).where(and(eq(schema.partnerAccounts.instituteId, inst.id), eq(schema.partnerAccounts.status, 'APPROVED'))) : [{ partners: 0 }];
   const where = `${b.courseTitle} at ${b.instituteName}, ${b.instituteCity}, batch ${fmtDate(b.batchDate)}`;
   const wa = waLink(b.phone, `Hello ${b.name.split(' ')[0]}, this is Marine Consultancy Services about your seat request ${b.ref}: ${where}.`);
   const rows: [string, React.ReactNode][] = [
@@ -28,7 +30,12 @@ export default async function BookingPage({ params }: { params: { id: string } }
         <Badge tone={BOOKING_TONE[b.status]}>{BOOKING_LABEL[b.status]}</Badge>
         {user.role === 'ADMIN' && <ConfirmButton action={deleteBooking.bind(null, b.id)} confirmText="Delete this booking permanently?" />}
       </PageHeader>
-      <p className="mb-6 rounded-md bg-ocean-50 px-4 py-3 text-sm font-bold text-navy-900">Next step: {BOOKING_NEXT[b.status]}</p>
+      <p className="mb-3 rounded-md bg-ocean-50 px-4 py-3 text-sm font-bold text-navy-900">Next step: {BOOKING_NEXT[b.status]}</p>
+      {b.instituteReply ? (
+        <p className={`mb-6 rounded-md px-4 py-3 text-sm font-bold ${b.instituteReply === 'CONFIRMED' ? 'bg-success-bg text-success' : 'bg-accent-100 text-[#8A5300]'}`}>{REPLY_LABEL[b.instituteReply]} from its partner portal{b.instituteReplyAt ? `, ${fmtDate(b.instituteReplyAt)}` : ''}. {b.instituteReply === 'CONFIRMED' ? 'No need to call them: collect the fee from the seafarer.' : 'Offer the seafarer another date.'}</p>
+      ) : b.status === 'REQUESTED' && partners > 0 ? (
+        <p className="mb-6 rounded-md border border-line bg-white px-4 py-3 text-sm text-ink">This institute is a partner. It was emailed about this request and can answer in its portal; the answer shows here. You can still call them.</p>
+      ) : <div className="mb-3" />}
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="grid content-start gap-6">
           <Card title="Seafarer">

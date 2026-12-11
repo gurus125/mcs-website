@@ -23,7 +23,7 @@ export default async function InstitutesPage({ searchParams: sp }: { searchParam
           <button className="btn btn-primary btn-sm h-[46px]">Search</button>
         </form>
         <p className="mb-4 font-bold text-navy-900">{list.length} institute{list.length === 1 ? '' : 's'}</p>
-        {list.length === 0 ? <p className="rounded-lg border-2 border-dashed border-line-strong/60 bg-white p-10 text-center text-ink-muted">{all.length === 0 ? <>Institutes are being added. <a href="/contact?topic=institute" className="font-bold text-ocean-600">List your institute</a></> : <>No institutes match. <a href="/institutes" className="font-bold text-ocean-600">Clear filters</a></>}</p> : (
+        {list.length === 0 ? <p className="rounded-lg border-2 border-dashed border-line-strong/60 bg-white p-10 text-center text-ink-muted">{all.length === 0 ? <>Institutes are being added. <a href="/for-institutes" className="font-bold text-ocean-600">List your institute</a></> : <>No institutes match. <a href="/institutes" className="font-bold text-ocean-600">Clear filters</a></>}</p> : (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((i) => (
               <li key={i.id} className="card group flex flex-col">
@@ -41,6 +41,10 @@ export default async function InstitutesPage({ searchParams: sp }: { searchParam
             ))}
           </ul>
         )}
+        <aside className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-white p-6 shadow-sm">
+          <div><h2 className="text-lg font-extrabold text-navy-900">Run a maritime training institute?</h2><p className="mt-1 text-sm text-ink-muted">List your courses and batch dates free, and we send you seafarers ready to book.</p></div>
+          <a href="/for-institutes" className="btn btn-outline">How it works<ArrowRight size={16} aria-hidden /></a>
+        </aside>
       </div>
     </SitePage>
   );

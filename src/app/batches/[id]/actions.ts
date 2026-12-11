@@ -7,6 +7,7 @@ import { rateLimited } from '@/lib/ratelimit';
 import { alertStaff } from '@/lib/staffAlerts';
 import { getUpcomingBatch } from '@/lib/catalog';
 import { bookingRef, sourceOf } from '@/lib/booking';
+import { emailInstituteOfRequest } from '@/lib/partnerMail';
 
 export type BookingState = { ok?: { ref: string; name: string }; error?: string } | null;
 
@@ -49,6 +50,7 @@ export async function requestSeat(batchId: string, _: BookingState, fd: FormData
       batchDate: b.startDate, fee: o.fee, source: sourceOf(fd.get('from')), name: v.name, phone: v.phone, email: v.email || null, rank: v.rank || null, message: v.message || null,
     }).returning({ id: B.id });
     await alertStaff({ id: row.id, type: 'BOOKING', name: v.name, phone: v.phone, about: `${o.course.code} at ${o.institute.name}, ${o.institute.city} (${ref})` });
+    await emailInstituteOfRequest(o.institute.id, { ref, course: `${o.course.code} ${o.course.title}`, date: b.startDate, name: v.name, rank: v.rank || null });
     return { ok: { ref, name: v.name } };
   }
   return { error: 'Something went wrong on our side. Please try again.' };

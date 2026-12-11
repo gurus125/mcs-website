@@ -26,6 +26,7 @@ export default async function ContactPage({ searchParams }: { searchParams: { to
       <div className="wrap grid gap-6 py-8 lg:grid-cols-[1fr_380px]">
         <section className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8">
           <h2 className="mb-5 text-[22px] font-extrabold text-navy-900">{topic || 'Send us a message'}</h2>
+          {searchParams.topic === 'institute' && <p className="-mt-2 mb-5 rounded-md bg-ocean-50 px-4 py-3 text-sm text-navy-900">Institutes can now <a href="/partners/register" className="font-bold text-ocean-600 underline">register online</a> and manage their own courses, batches and seat requests. <a href="/for-institutes" className="font-bold text-ocean-600 underline">See how it works</a>, or send us a message below.</p>}
           <EnquiryForm type="GENERAL" compact defaults={{ topic }} />
         </section>
         <aside className="grid content-start gap-4">
