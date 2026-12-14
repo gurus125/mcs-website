@@ -35,12 +35,15 @@ curl -fsSL https://get.docker.com | sh
 ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw --force enable
 ```
 
-Copy the code onto the server. If the GitHub repository is private, create a read-only access token (GitHub → Settings →
-Developer settings → Fine-grained tokens, access to this repository only, *Contents: Read*) and use it as the password:
+Copy the code onto the server. Use the branch that holds the version you want to run (`main` once the work is merged
+there); `git pull` later fetches updates from the same branch:
 
 ```bash
-git clone https://github.com/gurus125/mcs-website.git && cd mcs-website
+git clone --branch main https://github.com/gurus125/mcs-website.git && cd mcs-website
 ```
+
+If the repository is private, GitHub asks for a username and password: use a read-only access token as the password
+(GitHub → Settings → Developer settings → Fine-grained tokens, access to this repository only, *Contents: Read*).
 
 ## 3. Set up email (Resend)
 1. In Resend, **Domains → Add domain**, enter your domain and add the DNS records it shows (they prove the emails are
