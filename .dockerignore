@@ -1,0 +1,15 @@
+# Never copied into the image: secrets, local data, build output.
+.git
+.next
+node_modules
+.env
+.env.*
+!.env.example
+data
+uploads
+private-storage
+backups
+test-private
+test-uploads
+*.log
+tsconfig.tsbuildinfo

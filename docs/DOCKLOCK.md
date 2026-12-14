@@ -71,7 +71,7 @@ RLS is a PostgreSQL feature; this stack uses SQLite. Isolation is enforced in on
 - Nothing is recorded while email is not configured, so no reminders are "used up" before you set up Resend.
 - Only confirmed addresses are emailed. Nothing is recorded for an account that has not confirmed yet, so its reminders go out on the first run after it confirms.
 - Under each certificate that a course renews, the email names the course, its next batch and a link to book it (see Renewal suggestions below).
-- Trigger once a day: `npm run reminders` (needs `CRON_SECRET` and the site running), or `POST /docklock/api/cron/reminders` with `Authorization: Bearer <CRON_SECRET>` from any scheduler. Safe to run more often.
+- On the live server the scheduler does this every morning (`npm run scheduler`, started by docker-compose; time set by `REMINDER_TIME`, see `docs/DEPLOY.md`). To trigger it yourself instead: `npm run reminders` (needs `CRON_SECRET` and the site running), or `POST /docklock/api/cron/reminders` with `Authorization: Bearer <CRON_SECRET>` from any scheduler. Safe to run more often.
 
 ### Share links (Phase 4)
 - Token: 256 random bits (43 URL-safe characters). The database stores its SHA-256 hash for lookup and an AES-256-GCM encrypted copy (key from `SHARE_LINK_SECRET` or `AUTH_SECRET`) so the owner can copy the link again. A database leak alone does not give working links.

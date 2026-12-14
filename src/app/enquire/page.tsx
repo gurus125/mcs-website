@@ -3,6 +3,7 @@ import { asc, eq } from 'drizzle-orm';
 import { Logo } from '@/components/Logo';
 import { db, schema } from '@/db';
 import { fromTag } from '@/lib/booking';
+import { getSettings } from '@/lib/settings';
 import { EnquiryForm } from './EnquiryForm';
 
 export const dynamic = 'force-dynamic';
@@ -51,7 +52,7 @@ export default async function EnquirePage({ searchParams }: { searchParams: SP }
   return (
     <main className="min-h-screen pb-16">
       <header className="on-dark bg-navy-900 pb-28 text-white">
-        <div className="wrap flex h-[72px] items-center justify-between"><Logo light /><a href="/" className="text-sm font-bold text-on-navy-muted hover:text-white">← Back to home</a></div>
+        <div className="wrap flex h-[72px] items-center justify-between"><Logo light src={(await getSettings()).logo_image} /><a href="/" className="text-sm font-bold text-on-navy-muted hover:text-white">← Back to home</a></div>
         <div className="wrap pt-10"><h1 className="text-[32px] font-extrabold leading-10 tracking-[-1px] min-[641px]:text-[44px] min-[641px]:leading-[50px]">{title}</h1><p className="mt-3 max-w-[620px] text-on-navy-muted">{sub}</p></div>
       </header>
       <div className="wrap -mt-20 max-w-[760px]">

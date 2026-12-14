@@ -13,7 +13,7 @@ export default async function Home() {
   const [s, c, opts, courses, institutes, jobs, testimonials] = await Promise.all([getSettings(), getContent(), filterOptions(), getPopularCourses(), getFeaturedInstitutes(), getLatestJobs(), getTestimonials()]);
   return (
     <main>
-      <Hero image={s.hero_image} popular={courses.slice(0, 5).map((x) => x.title)} title={c.content_home_title} subtitle={c.content_home_subtitle} cities={opts.cities} />
+      <Hero image={s.hero_image} logo={s.logo_image} popular={courses.slice(0, 5).map((x) => x.title)} title={c.content_home_title} subtitle={c.content_home_subtitle} cities={opts.cities} />
       <Categories images={{ courses: s.cat_courses_image, jobs: s.cat_jobs_image, registration: s.cat_registration_image }} />
       <PopularCourses courses={courses} />
       <Institutes items={institutes} />

@@ -271,6 +271,16 @@ export const partnerSessions = sqliteTable('partner_sessions', {
   createdAt: created(),
 }, (t) => ({ a: index('partner_sessions_account').on(t.accountId) }));
 
+/** "Forgot password" links for partner accounts: single use, 1 hour, only the SHA-256 hash is stored. */
+export const partnerPasswordResets = sqliteTable('partner_password_resets', {
+  id: id(),
+  accountId: text('account_id').notNull().references(() => partnerAccounts.id, { onDelete: 'cascade' }),
+  tokenHash: text('token_hash').notNull().unique(),
+  expiresAt: integer('expires_at', { mode: 'timestamp' }).notNull(),
+  usedAt: integer('used_at', { mode: 'timestamp' }),
+  createdAt: created(),
+}, (t) => ({ a: index('partner_resets_account').on(t.accountId) }));
+
 export const courseTypesRelations = relations(courseTypes, ({ many }) => ({ offerings: many(offerings) }));
 export const institutesRelations = relations(institutes, ({ many }) => ({ offerings: many(offerings), partners: many(partnerAccounts) }));
 export const partnerAccountsRelations = relations(partnerAccounts, ({ one }) => ({ institute: one(institutes, { fields: [partnerAccounts.instituteId], references: [institutes.id] }) }));

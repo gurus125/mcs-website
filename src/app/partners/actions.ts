@@ -10,9 +10,9 @@ import { rateLimited } from '@/lib/ratelimit';
 import { alertStaff } from '@/lib/staffAlerts';
 import { webHref } from '@/lib/utils';
 import { MTI_RE } from '@/lib/partnerRules';
-import { createPartnerSession, destroyPartnerSession } from '@/lib/partnerAuth';
+import { createPartnerSession, destroyPartnerSession, partnerResetByEmail, requestPartnerReset, resetPartnerPassword } from '@/lib/partnerAuth';
 
-export type PublicState = { error?: string } | null;
+export type PublicState = { error?: string; ok?: string } | null;
 
 const ip = () => headers().get('x-forwarded-for')?.split(',')[0]?.trim() || headers().get('x-real-ip') || 'local';
 const phone = (label: string) => z.string().trim().regex(/^[+\d][\d\s-]{6,18}$/, `${label} looks wrong. Example: +91 98765 43210`);
@@ -87,4 +87,23 @@ export async function loginPartner(_: PublicState, fd: FormData): Promise<Public
 export async function logoutPartner() {
   await destroyPartnerSession();
   redirect('/partners/login');
+}
+
+export async function forgotPartner(_: PublicState, fd: FormData): Promise<PublicState> {
+  const mail = String(fd.get('email') ?? '').trim().toLowerCase().slice(0, 200);
+  if (!z.string().email().safeParse(mail).success) return { error: 'Please enter the email you registered with.' };
+  if (!partnerResetByEmail()) return { error: 'Reset by email is not available yet. Please call or WhatsApp us and we will set a new password after checking it is you.' };
+  if (rateLimited(`partner-forgot:${ip()}`, 5, 60 * 60_000) || rateLimited(`partner-forgot-email:${mail}`, 3, 60 * 60_000)) return { error: 'Too many reset requests. Please try again in an hour.' };
+  await requestPartnerReset(mail);
+  return { ok: 'If a partner account uses that email, a reset link is on its way. It works once, for 1 hour. Check your spam folder if it has not arrived in a few minutes.' };
+}
+
+export async function resetPartner(token: string, _: PublicState, fd: FormData): Promise<PublicState> {
+  if (rateLimited(`partner-reset:${ip()}`, 10, 60 * 60_000)) return { error: 'Too many attempts. Please try again later.' };
+  const password = String(fd.get('password') ?? '');
+  if (password.length < 8 || password.length > 200) return { error: 'Choose a password of at least 8 characters.' };
+  if (password !== String(fd.get('confirm') ?? '')) return { error: 'The two passwords do not match.' };
+  const r = await resetPartnerPassword(token, password);
+  if ('error' in r) return { error: r.error };
+  redirect('/partners?reset=1');
 }

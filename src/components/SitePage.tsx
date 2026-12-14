@@ -8,7 +8,7 @@ export async function SitePage({ title, sub, crumbs, children, headerExtra }: { 
   const s = await getSettings();
   return (
     <>
-      <Navbar />
+      <Navbar logo={s.logo_image} />
       {title && (
         <section className="on-dark bg-navy-900 pb-14 pt-8 text-white">
           <div className="wrap">

@@ -5,6 +5,7 @@ import { requireUser } from '@/lib/auth';
 import { Badge, Card, PageHeader, Table } from '@/components/admin/fields';
 import { fmtDate } from '@/lib/utils';
 import { TYPE_LABEL, STATUS_TONE } from './enquiries/meta';
+import { LaunchChecklist } from './launch/LaunchChecklist';
 
 export default async function Dashboard({ searchParams }: { searchParams: { denied?: string } }) {
   const user = await requireUser();
@@ -28,6 +29,7 @@ export default async function Dashboard({ searchParams }: { searchParams: { deni
     <>
       <PageHeader title={`Welcome, ${user.name.split(' ')[0]}`} sub="Everything on the website comes from here." />
       {searchParams.denied && <p className="mb-4 rounded-md bg-danger-bg px-4 py-3 text-sm font-bold text-danger">That page is for admins only.</p>}
+      <LaunchChecklist isAdmin={user.role === 'ADMIN'} />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {stats.map(([label, n, Icon, href]) => (
           <a key={label} href={href} className="rounded-lg border border-line bg-white p-5 shadow-sm transition hover:border-ocean-500">

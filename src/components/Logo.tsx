@@ -12,8 +12,16 @@ export function LogoMark({ size = 36, onDark = false }: { size?: number; onDark?
   );
 }
 
-// Working placeholder mark. Replace with the company's own logo file when available.
-export function Logo({ light = false }: { light?: boolean }) {
+/** The company logo: an uploaded logo (Admin → Site photos & contact) when there is one, otherwise the ship's-wheel mark and name. */
+export function Logo({ light = false, src }: { light?: boolean; src?: string | null }) {
+  if (src) {
+    return (
+      <a href="/" aria-label="Marine Consultancy Services home" className="inline-flex shrink-0 items-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="Marine Consultancy Services" className="h-10 w-auto max-w-[210px] object-contain" />
+      </a>
+    );
+  }
   return (
     <a href="/" aria-label="Marine Consultancy Services home" className={`inline-flex items-center gap-2.5 text-[17px] font-extrabold leading-[18px] tracking-[-0.3px] ${light ? 'text-white' : 'text-navy-900'}`}>
       <LogoMark onDark={light} />

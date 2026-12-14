@@ -11,17 +11,16 @@ Needs Node.js 18.18 or newer. Run these inside the folder that contains `package
 npm install
 npm run setup
 npm run create-admin -- you@yourcompany.com "Your Name" "a-strong-password"
+npm run import-institutes -- imports/west-bengal.json
 npm run dev
 ```
 
 - Website: http://localhost:3000
 - Admin panel: http://localhost:3000/admin
 
-Optional: adds the course catalogue (DNS, GME, BST, AFF) plus sample jobs and a testimonial marked "(sample)" (delete those before launch). It does **not** add institutes; add your real institutes in the admin panel:
+The import loads 15 reviewed West Bengal institutes with their DG Shipping approved courses (see *Importing institutes*). Nothing invented is added: jobs and testimonials stay empty until you add real ones, and the site shows a sensible message meanwhile.
 
-```
-npm run seed-demo
-```
+**Going live?** Follow [`docs/DEPLOY.md`](docs/DEPLOY.md), then work through **Before you go live** on the admin dashboard.
 
 ## Public website pages
 | Page | What it does |
@@ -64,7 +63,7 @@ Seafarers sign up at `/docklock` (button in the main navbar). See `docs/DOCKLOCK
 Run the unit tests with `npm test`.
 
 ## Institute partner portal
-Training institutes register at `/partners/register` with their DG Shipping MTI number, the courses they run and a sign-in for the person who answers seat requests (usually admissions). Staff review each registration under **Admin → Institute partners**: check the MTI number, call the institute on its official number, then either create a new institute page from the application or link the account to the page that already exists (registering with an MTI number already on the site is flagged as a claim). Staff can reject with a reason the institute sees, switch an account off, or set a new password after a phone check (there is no self-service password reset).
+Training institutes register at `/partners/register` with their DG Shipping MTI number, the courses they run and a sign-in for the person who answers seat requests (usually admissions). Staff review each registration under **Admin → Institute partners**: check the MTI number, call the institute on its official number, then either create a new institute page from the application or link the account to the page that already exists (registering with an MTI number already on the site is flagged as a claim). Staff can reject with a reason the institute sees, switch an account off, or set a new password after a phone check. Partners can also reset their own password by email at `/partners/forgot-password` (single-use link, valid 1 hour; signs out every other device). On a live site without email set up, the sign-in page tells them to call instead.
 
 Once approved, the institute signs in at `/partners/login` and can:
 - **Seat requests**: see every seat request for its batches (name, rank, course, batch) and answer once: **Hold a seat** (the booking becomes Seat confirmed and one seat is taken off the batch) or **Batch is full** (the batch shows as full; staff offer another date). The seafarer's phone, email and note are shown only once the booking is Paid. Approved institutes get an email for each new request.
@@ -85,7 +84,8 @@ Every portal page and action checks that the item belongs to the signed-in insti
 - **Page content**: homepage headline, About Us, Ship Registration services/steps/documents/FAQs, For Institutes (benefits, steps, what it costs, FAQs), Contact text, Privacy Policy and Terms. Leaving a field empty restores the default text.
 - **Jobs**: offshore/onshore posts with company, salary, rotation, flag, certificates, closing date.
 - **Testimonials**.
-- **Site photos & contact** (admins only): homepage photos, phone, email, address, social links.
+- **Before you go live** (dashboard): a checklist of what is still missing for launch (contact details, email sending, verified institutes, batch dates, legal review, a test run, plus recommended items such as a logo and real testimonials), each linked to where it is fixed.
+- **Site photos & contact** (admins only): company logo (optional; otherwise a built-in mark is used), homepage photos, phone, WhatsApp, email, address, social links.
 - **Staff accounts** (admins only): add staff, make admins, disable accounts, reset passwords.
 
 Roles: **Admin** can do everything. **Staff** manage content and enquiries, but not staff accounts or site settings.
@@ -101,15 +101,25 @@ Roles: **Admin** can do everything. **Staff** manage content and enquiries, but 
 | `PRIVATE_STORAGE_DIR` | Private files: DockLock documents and job-application CVs (default `./private-storage`). Never serve this folder publicly. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Email sending through Resend: DockLock sign-up confirmation, password reset, expiry reminders with booking links, and staff alerts. Set these before launch; details in `docs/DOCKLOCK.md`. |
 | `CRON_SECRET` | Protects the daily reminder run (`npm run reminders`). Random, 16 or more characters. |
+| `SITE_HOST`, `ALT_HOST` | docker-compose only: the host name Caddy serves with HTTPS, and the other spelling that forwards to it. |
+| `BACKUP_DIR`, `BACKUP_KEEP` | Where `npm run backup` writes and how many copies it keeps (default `./backups`, 14). |
+| `REMINDER_TIME`, `BACKUP_TIME` | When the scheduler sends DockLock reminders and takes the backup, India time (default 08:00 and 02:30). |
+
+`npm run check` tells you what is wrong or missing in `.env` for a live site. A production server refuses to start while `AUTH_SECRET`, `APP_URL` or `CRON_SECRET` still hold example values, and prints which one to fix.
 
 ## Production
-```
-npm run build
-npm run setup      # applies any new database migrations
-npm start
-```
-- Serve it over **HTTPS** (e.g. Nginx + Let's Encrypt). Login cookies are secure-only in production; for a quick test over plain http you can set `INSECURE_COOKIES=1`.
-- Back up `data/mcs.db`, `uploads/` and `private-storage/` regularly; they hold all your content, CVs and DockLock documents.
+Step-by-step instructions are in [`docs/DEPLOY.md`](docs/DEPLOY.md). In short: `docker compose up -d --build` on a 2 GB Linux server runs the website, a daily scheduler and Caddy for automatic HTTPS.
+
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Checks `.env` for a live launch. |
+| `npm run backup` | Saves the database, uploaded photos and private files to `backups/<date_time>/`, keeping the newest 14. Safe while the site runs. |
+| `npm run scheduler` | Keeps running: DockLock reminder emails every morning and a backup every night (docker-compose starts it for you). |
+| `npm run reminders` | Sends today's DockLock reminders once (if you schedule jobs yourself instead of running the scheduler). |
+
+- `/api/health` answers `{"ok":true}` while the site can read its database: point an uptime monitor at it.
+- Serve it over **HTTPS**. Login cookies are secure-only in production; for a quick test over plain http you can set `INSECURE_COOKIES=1`.
+- `data/`, `uploads/` and `private-storage/` hold all your content, CVs and DockLock documents. Keep a copy off the server too.
 - On Vercel/serverless there is no permanent disk: use a hosted libSQL database (Turso) for `DATABASE_URL` and move photo uploads to cloud storage first.
 
 ## Changing the database structure

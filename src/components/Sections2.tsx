@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, Bookmark, Building2, CalendarDays, Clock, Flag, Flame, Instagram, Linkedin, MapPin, Scale, Search, ShieldCheck, Ship, Star, Twitter, Waves, Youtube, Mail, Phone } from 'lucide-react';
 import { Photo } from './Photo';
 import { Logo } from './Logo';
-import { Empty, SectionHeading } from './Sections';
+import { SectionHeading } from './Sections';
 import { timeAgo } from '@/lib/utils';
 import type { Job, Testimonial } from '@/db/schema';
 import type { getFeaturedInstitutes } from '@/lib/content';
@@ -46,12 +46,28 @@ export function Institutes({ items }: { items: Inst[] }) {
   );
 }
 
+/** Shown wherever the job board is empty: a real next step for seafarers and employers instead of a blank list. */
+export function NoJobsYet() {
+  return (
+    <div className="grid gap-5 rounded-lg border border-line bg-white p-6 shadow-sm min-[769px]:grid-cols-[minmax(0,1fr)_auto] min-[769px]:items-center min-[769px]:p-8">
+      <div>
+        <h3 className="text-xl font-extrabold text-navy-900">Looking for your next contract?</h3>
+        <p className="mt-1.5 max-w-[620px] text-ink-muted">Openings are posted here as employers share them with us. Send us your CV now and we will call you when a role that fits your rank and certificates comes in.</p>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <a href="/enquire?type=JOB" className="btn btn-accent">Send my CV<ArrowRight size={16} aria-hidden /></a>
+        <a href="/contact?topic=job" className="btn btn-outline">Hiring? Post a job</a>
+      </div>
+    </div>
+  );
+}
+
 export function JobsPreview({ jobs }: { jobs: Job[] }) {
   return (
     <section id="jobs" className="pb-[72px]">
       <div className="wrap">
         <SectionHeading eyebrow="Maritime jobs" title="Latest offshore and onshore openings" action="Browse all jobs" href="/jobs" />
-        {jobs.length === 0 ? <Empty text="New offshore and onshore openings will be posted here." /> : (
+        {jobs.length === 0 ? <NoJobsYet /> : (
           <div className="grid gap-4">
             {jobs.map((j) => {
               const off = j.sector === 'OFFSHORE';
@@ -215,7 +231,7 @@ export function Footer({ s }: { s: Settings }) {
     <footer id="contact" className="on-dark mt-[72px] bg-navy-900 pb-7 pt-16 text-on-navy-muted">
       <div className="wrap">
         <div className="grid gap-8 min-[641px]:grid-cols-2 min-[1081px]:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div><Logo light /><p className="mt-4 max-w-[320px] text-sm leading-[22px]">One desk for Merchant Navy training, offshore and onshore jobs, and ship registration across India.</p>
+          <div><Logo light src={s.logo_image} /><p className="mt-4 max-w-[320px] text-sm leading-[22px]">One desk for Merchant Navy training, offshore and onshore jobs, and ship registration across India.</p>
             {socials.length > 0 && <div className="mt-5 flex gap-2.5">{socials.map(([Icon, url, name]) => <a key={name} href={url} aria-label={name} target="_blank" rel="noreferrer" className="grid h-10 w-10 place-items-center rounded-full border border-navy-700 text-white transition hover:bg-navy-700"><Icon size={18} /></a>)}</div>}</div>
           {col('Services', [['Marine courses', '/courses'], ['Batch calendar', '/batches'], ['Institutes', '/institutes'], ['Maritime jobs', '/jobs'], ['Ship registration', '/ship-registration'], ['Flag services', '/ship-registration#flag'], ['DockLock document wallet', '/docklock']])}
           {col('Company', [['About Us', '/about'], ['Contact', '/contact'], ['For institutes', '/for-institutes'], ['Post a job', '/contact?topic=job'], ['Privacy Policy', '/privacy'], ['Terms of Use', '/terms'], ['Staff login', '/admin']])}

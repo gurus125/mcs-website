@@ -1,4 +1,5 @@
 import 'server-only';
+import { courseImage } from './courseImage';
 import { and, asc, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 import { db, schema } from '@/db';
 
@@ -37,7 +38,7 @@ export async function allOfferings() {
   return rows.map((r) => {
     const upcoming = batches.filter((b) => b.offeringId === r.id);
     const next = upcoming.find((b) => b.seatsLeft > 0) ?? upcoming[0] ?? null;
-    return { ...r, upcoming, next, rating: ratings.get(r.institute.id) ?? null };
+    return { ...r, course: { ...r.course, imageUrl: courseImage(r.course.imageUrl, r.course.category) }, upcoming, next, rating: ratings.get(r.institute.id) ?? null };
   });
 }
 export type OfferingCard = Awaited<ReturnType<typeof allOfferings>>[number];

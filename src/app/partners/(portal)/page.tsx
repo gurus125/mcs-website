@@ -10,10 +10,11 @@ import { getSettings } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
-export default async function PartnerHome({ searchParams }: { searchParams: { registered?: string } }) {
+export default async function PartnerHome({ searchParams }: { searchParams: { registered?: string; reset?: string } }) {
   const p = await currentPartner();
   if (!p) redirect('/partners/login');
-  if (!isActivePartner(p)) return <StatusScreen p={p} justRegistered={searchParams.registered === '1'} />;
+  const resetNote = searchParams.reset === '1' && <p role="status" className="mx-auto mb-4 w-full max-w-[640px] rounded-md bg-success-bg px-4 py-3 text-sm font-bold text-success">Your new password is saved and you are signed in. Other devices were signed out.</p>;
+  if (!isActivePartner(p)) return <>{resetNote}<StatusScreen p={p} justRegistered={searchParams.registered === '1'} /></>;
 
   const i = p.institute;
   const [o, waiting] = await Promise.all([partnerOverview(i.id), instituteRequests(i.id, { waitingOnly: true, limit: 5 })]);
@@ -26,6 +27,7 @@ export default async function PartnerHome({ searchParams }: { searchParams: { re
   const rest = ranked.slice(top.length);
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+      {resetNote}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold tracking-[-0.5px] text-navy-900">{i.name}</h1>

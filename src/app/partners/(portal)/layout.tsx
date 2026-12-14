@@ -22,7 +22,7 @@ export default async function PortalLayout({ children }: { children: ReactNode }
       <header className="on-dark bg-navy-900 text-white">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 pt-4">
           <div className="flex min-w-0 items-center gap-3">
-            <Logo light />
+            <Logo light src={s.logo_image} />
             <span className="hidden rounded-full border border-white/25 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.8px] text-on-navy-muted min-[641px]:inline">Partner portal</span>
           </div>
           <div className="flex min-w-0 items-center gap-3">

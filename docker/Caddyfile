@@ -1,0 +1,16 @@
+# HTTPS in front of the website. Caddy gets and renews the certificates by itself.
+# SITE_HOST and ALT_HOST come from .env. Both must point at this server in DNS before you start.
+{$SITE_HOST} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	# Photos and CVs are uploaded through the site; allow a little above the site's own 12 MB limit.
+	request_body {
+		max_size 15MB
+	}
+	reverse_proxy app:3000
+}
+
+# The other spelling of the address (with or without www) forwards to the main one.
+{$ALT_HOST} {
+	redir https://{$SITE_HOST}{uri} permanent
+}

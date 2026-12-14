@@ -1,0 +1,57 @@
+# Runs the live website: the app, a daily scheduler (reminder emails + backups) and Caddy (HTTPS certificates, automatic).
+#   docker compose up -d --build
+# Settings come from .env (copy .env.example). Full steps: docs/DEPLOY.md
+x-app: &app
+  image: mcs-website
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    # Fixed paths inside the container; the data itself lives in the named volumes below.
+    DATABASE_URL: file:/app/data/mcs.db
+    UPLOAD_DIR: /app/uploads
+    PRIVATE_STORAGE_DIR: /app/private-storage
+    BACKUP_DIR: /app/backups
+    INTERNAL_URL: http://app:3000
+  volumes:
+    - data:/app/data
+    - uploads:/app/uploads
+    - private:/app/private-storage
+    - backups:/app/backups
+
+services:
+  app:
+    <<: *app
+    build: .
+
+  scheduler:
+    <<: *app
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["node_modules/.bin/tsx", "scripts/scheduler.ts"]
+    healthcheck:
+      disable: true
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set SITE_HOST in .env, e.g. www.yourdomain.in}
+      ALT_HOST: ${ALT_HOST:?Set ALT_HOST in .env, e.g. yourdomain.in}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  data:
+  uploads:
+  private:
+  backups:
+  caddy_data:
+  caddy_config:

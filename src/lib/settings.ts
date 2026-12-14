@@ -5,6 +5,7 @@ const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=cro
 
 /** Every editable site setting, with its label and default. Photos default to free Unsplash images. */
 export const SETTING_FIELDS = [
+  { key: 'logo_image', label: 'Company logo (optional)', hint: 'Shown on the dark navy header and footer, so upload a white or light version: a wide PNG with a transparent background. Leave empty to use the built-in ship’s-wheel mark.', kind: 'image', def: '' },
   { key: 'hero_image', label: 'Homepage hero photo', kind: 'image', def: u('photo-1605745341112-85968b19335b') },
   { key: 'cat_courses_image', label: 'Category card: Marine Courses', kind: 'image', def: u('photo-1614260609501-2d7cf4cab907') },
   { key: 'cat_jobs_image', label: 'Category card: Maritime Jobs', kind: 'image', def: u('photo-1633829131104-e2134f75c6e5') },

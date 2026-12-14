@@ -10,11 +10,13 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:generate": "drizzle-kit generate",
     "create-admin": "tsx scripts/create-admin.ts",
-    "seed-demo": "tsx scripts/seed-demo.ts",
     "import-institutes": "tsx scripts/import-institutes.ts",
     "setup": "npm run db:migrate",
-    "test": "tsx --test tests/status.test.ts tests/rules.test.ts tests/booking.test.ts tests/renewal.test.ts tests/partner.test.ts",
-    "reminders": "tsx scripts/reminders.ts"
+    "test": "tsx --test tests/status.test.ts tests/rules.test.ts tests/booking.test.ts tests/renewal.test.ts tests/partner.test.ts tests/launch.test.ts",
+    "reminders": "tsx scripts/reminders.ts",
+    "backup": "tsx scripts/backup.ts",
+    "scheduler": "tsx scripts/scheduler.ts",
+    "check": "tsx scripts/check.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",

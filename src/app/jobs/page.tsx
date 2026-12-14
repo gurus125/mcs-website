@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Building2, Clock, Flag, Flame, MapPin, Search, Ship, Waves } from 'lucide-react';
 import { SitePage } from '@/components/SitePage';
 import { Verified } from '@/components/courses/ui';
+import { NoJobsYet } from '@/components/Sections2';
 import { jobFilterOptions, listJobs } from '@/lib/catalog';
 import { timeAgo } from '@/lib/utils';
 
@@ -30,7 +31,7 @@ export default async function JobsPage({ searchParams: sp }: { searchParams: Rec
           ))}
         </nav>
         <p className="mb-4 font-bold text-navy-900">{jobs.length} job{jobs.length === 1 ? '' : 's'}</p>
-        {jobs.length === 0 ? <p className="rounded-lg border-2 border-dashed border-line-strong/60 bg-white p-10 text-center text-ink-muted">No open jobs match. <a href="/jobs" className="font-bold text-ocean-600">See all jobs</a></p> : (
+        {jobs.length === 0 ? (opts.counts.ALL === 0 ? <NoJobsYet /> : <p className="rounded-lg border-2 border-dashed border-line-strong/60 bg-white p-10 text-center text-ink-muted">No open jobs match. <a href="/jobs" className="font-bold text-ocean-600">See all jobs</a></p>) : (
           <ul className="grid gap-4">
             {jobs.map((j) => { const off = j.sector === 'OFFSHORE'; return (
               <li key={j.id} className="grid overflow-hidden rounded-lg border border-line bg-white shadow-sm transition hover:border-ocean-100 hover:shadow-md md:grid-cols-[1fr_240px]">

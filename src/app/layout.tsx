@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
+// Every page shows live settings (contact details, logo) and content from the database, so none is frozen at build time.
+// This also lets the site be built on a machine with no database, e.g. inside Docker.
+export const dynamic = 'force-dynamic';
+
 const base = (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
 const site = 'Marine Consultancy Services';
 const description = 'Discover and compare Merchant Navy training institutes and courses, find offshore and onshore maritime jobs, and register your vessel, all in one place across India.';

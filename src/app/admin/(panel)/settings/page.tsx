@@ -11,9 +11,9 @@ export default async function SettingsPage() {
   const others = SETTING_FIELDS.filter((f) => f.kind !== 'image');
   return (
     <>
-      <PageHeader title="Site photos & contact" sub="Homepage photos, contact details and social links. Clearing a photo restores the default stock photo." />
+      <PageHeader title="Site photos & contact" sub="Homepage photos, contact details and social links. Clearing a photo restores the default stock photo; clearing the logo restores the built-in mark." />
       <ActionForm action={saveSettings}>
-        <Card title="Photos"><Grid>{images.map((f) => <ImageField key={f.key} name={f.key} label={f.label} defaultValue={s[f.key]} />)}</Grid></Card>
+        <Card title="Photos"><Grid>{images.map((f) => <ImageField key={f.key} name={f.key} label={f.label} hint={'hint' in f ? f.hint : undefined} defaultValue={s[f.key]} />)}</Grid></Card>
         <Card title="Contact & social">
           <Grid>{others.map((f) => f.kind === 'textarea'
             ? <Textarea key={f.key} label={f.label} name={f.key} rows={3} defaultValue={s[f.key]} />
